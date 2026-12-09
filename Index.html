@@ -1,0 +1,2309 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Neneco's Doces | Confeitaria Artesanal em São Paulo - SP</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cormorant Garamond (Editorial), Dancing Script (Afeto/Manuscrita), Plus Jakarta Sans (UI/UX) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Dancing+Script:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: {
+              50: '#FCF8F4',
+              100: '#F6EFEA',
+              200: '#EDE0D6',
+            },
+            lilac: {
+              50: '#F7F3FC',
+              100: '#EFE6FA',
+              200: '#DEC9F6',
+              400: '#B594DC',
+              600: '#9366C7',
+              700: '#7A4EB0',
+            },
+            cocoa: {
+              700: '#432317',
+              800: '#351B11',
+              900: '#2B150D',
+            },
+            caramel: {
+              400: '#E2A972',
+              500: '#D4955A',
+              600: '#B87A40',
+            }
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'serif'],
+            script: ['"Dancing Script"', 'cursive'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          boxShadow: {
+            'boutique': '0 20px 50px -12px rgba(43, 21, 13, 0.08)',
+            'lilac-glow': '0 14px 34px -6px rgba(147, 102, 199, 0.35)',
+            'cocoa-glow': '0 18px 40px -10px rgba(43, 21, 13, 0.35)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #FCF8F4;
+      color: #2B150D;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Padrão sutil de confeitaria */
+    .bg-pastry-pattern {
+      background-image: radial-gradient(rgba(181, 148, 220, 0.16) 1.2px, transparent 1.2px);
+      background-size: 26px 26px;
+    }
+
+    /* Marquee infinito suave */
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .animate-marquee {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 32s linear infinite;
+    }
+    .animate-marquee:hover {
+      animation-play-state: paused;
+    }
+
+    /* Flutuação suave Hero */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(1deg); }
+    }
+    .animate-float {
+      animation: floatSlow 5.5s ease-in-out infinite;
+    }
+    .animate-float-delayed {
+      animation: floatSlow 6.5s ease-in-out 1.5s infinite;
+    }
+
+    /* Scrollbar refinada */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F6EFEA;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #B594DC;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #9366C7;
+    }
+
+    /* Régua milimetrada AR */
+    .ar-ruler-grid {
+      background-image:
+        linear-gradient(to right, rgba(255,255,255,0.18) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.18) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    /* Micro-interação de pulso no badge */
+    @keyframes popScale {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.28); }
+      100% { transform: scale(1); }
+    }
+    .badge-pop {
+      animation: popScale 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* Esconder barra de rolagem horizontal nos filtros mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-lilac-200 selection:text-cocoa-900">
+
+  <!-- BARRA DE AVISO SUPERIOR (Transparência Logística UX) -->
+  <div class="bg-cocoa-900 text-cream-50 text-xs sm:text-sm py-2.5 px-4 border-b border-cocoa-700">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2 font-medium">
+        <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-lilac-400 text-cocoa-900">
+          📍 SÃO PAULO - SP
+        </span>
+        <span>Retirada agendada & ponto combinado • <strong class="text-lilac-200">Não fazemos entrega por motoboy</strong></span>
+      </div>
+      <a href="https://instagram.com/nenecos.doces" target="_blank" rel="noopener noreferrer" class="hidden md:inline-flex items-center gap-1.5 text-lilac-200 hover:text-white transition-colors font-medium">
+        <i data-lucide="instagram" class="w-3.5 h-3.5"></i>
+        <span>@nenecos.doces</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- NAVBAR FLUTUANTE GLASSMORPHISM -->
+  <header class="sticky top-3 z-40 px-3 sm:px-6 mt-3">
+    <nav class="max-w-7xl mx-auto bg-cream-50/85 backdrop-blur-xl border border-lilac-200/80 rounded-2xl sm:rounded-full px-4 sm:px-6 py-3 shadow-boutique flex items-center justify-between gap-3">
+      <!-- Logo Marca -->
+      <a href="#topo" class="flex items-center gap-3 group focus:outline-none">
+        <div class="w-11 h-11 rounded-full bg-lilac-100 border-2 border-lilac-400 flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+          <svg viewBox="0 0 48 48" class="w-7 h-7" fill="none">
+            <path d="M16 22L24 42L32 22H16Z" fill="#D4955A" stroke="#2B150D" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M19 27L29 32M18 31L27 36" stroke="#2B150D" stroke-width="1.4" stroke-linecap="round"/>
+            <path d="M14 21C14 15.5 18.5 11 24 11C29.5 11 34 15.5 34 21C34 22.8 32.5 24 30.8 24H17.2C15.5 24 14 22.8 14 21Z" fill="#432317" stroke="#2B150D" stroke-width="2"/>
+            <path d="M24 10.5C24 10.5 21 7.8 21 6.2C21 5 22 4 23.1 4C23.8 4 24 4.5 24 4.5C24 4.5 24.2 4 24.9 4C26 4 27 5 27 6.2C27 7.8 24 10.5 24 10.5Z" fill="#B594DC"/>
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <div class="flex items-center gap-1">
+            <span class="font-serif font-bold text-xl sm:text-2xl tracking-tight text-cocoa-900">Neneco's</span>
+            <span class="font-script text-xl sm:text-2xl text-lilac-600 -mt-0.5">Doces</span>
+          </div>
+          <span class="block text-[10px] uppercase tracking-[0.18em] text-cocoa-700/75 font-semibold">Confeitaria Artesanal</span>
+        </div>
+      </a>
+
+      <!-- Links de Navegação Desktop -->
+      <div class="hidden lg:flex items-center gap-7 text-sm font-semibold text-cocoa-800">
+        <a href="#cardapio" class="hover:text-lilac-600 transition-colors">Cardápio Interativo</a>
+        <button onclick="openARModal(products[0].id, 'camera')" class="inline-flex items-center gap-1.5 hover:text-lilac-600 transition-colors">
+          <span class="w-2 h-2 rounded-full bg-lilac-600 animate-ping"></span>
+          Câmera AR / Escala
+        </button>
+        <a href="#cronograma" class="hover:text-lilac-600 transition-colors">Cronograma</a>
+        <a href="#pilares" class="hover:text-lilac-600 transition-colors">Sobre Nós</a>
+      </div>
+
+      <!-- Status Cronograma ao Vivo + Botão Sacola -->
+      <div class="flex items-center gap-2.5">
+        <a href="#cronograma" id="liveScheduleBadge" class="hidden sm:inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-lilac-100/90 border border-lilac-200 text-xs font-semibold text-cocoa-900 hover:bg-lilac-200/70 transition-colors">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <span id="liveScheduleText">Verificando agenda...</span>
+        </a>
+
+        <!-- Botão Sacola (Lei de Fitts: alvo amplo e contrastante) -->
+        <button onclick="toggleCartDrawer(true)" aria-label="Abrir sacola de pedidos" class="relative inline-flex items-center gap-2.5 bg-cocoa-900 hover:bg-cocoa-700 text-cream-50 px-4 sm:px-5 py-2.5 rounded-full font-bold text-sm shadow-cocoa-glow transition-all active:scale-95">
+          <i data-lucide="shopping-bag" class="w-4 h-4 text-lilac-400"></i>
+          <span class="hidden sm:inline">Sacola</span>
+          <span id="navCartCount" class="inline-flex items-center justify-center min-w-[22px] h-[22px] px-1.5 rounded-full bg-lilac-400 text-cocoa-900 text-xs font-extrabold">
+            0
+          </span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- HERO SECTION MONUMENTAL & ASSIMÉTRICA -->
+  <section id="topo" class="relative pt-8 pb-16 sm:pt-14 sm:pb-24 px-4 sm:px-6 bg-pastry-pattern overflow-hidden">
+    <!-- Brilhos decorativos de fundo -->
+    <div class="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-lilac-200/50 blur-3xl"></div>
+    <div class="pointer-events-none absolute top-1/2 -left-24 w-80 h-80 rounded-full bg-caramel-400/20 blur-3xl"></div>
+
+    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+      <!-- Coluna Esquerda: Copy Editorial + CTAs -->
+      <div class="lg:col-span-7 space-y-6 text-left z-10">
+        <div class="inline-flex flex-wrap items-center gap-2 px-4 py-1.5 rounded-full bg-lilac-100 border border-lilac-400/50 text-cocoa-900 text-xs sm:text-sm font-bold shadow-sm">
+          <span>💜 Confeitaria Artesanal • São Paulo - SP</span>
+          <span class="text-lilac-600">•</span>
+          <span class="text-lilac-700">Chocolate Nobre Sicao</span>
+        </div>
+
+        <h1 class="font-serif text-4xl sm:text-6xl xl:text-7xl font-bold text-cocoa-900 leading-[1.06] tracking-tight">
+          Mais do que doces, criamos momentos feitos com
+          <span class="font-script text-5xl sm:text-7xl xl:text-8xl text-lilac-600 font-normal inline-block px-1 -rotate-2">amor</span>
+          em cada detalhe.
+        </h1>
+
+        <p class="text-base sm:text-lg text-cocoa-700/90 max-w-2xl leading-relaxed">
+          Cones trufados com casquinha blindada no chocolate <strong>Sicao</strong>, brownies craquelados super recheados e copos da alegria com <strong>Nutella</strong> e <strong>Leite Ninho</strong>. Experimente nosso cardápio interativo e projete o tamanho real do seu doce na sua mesa!
+        </p>
+
+        <!-- CTAs Principais (Hierarquia Visual Clara) -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
+          <a href="#cardapio" class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl bg-lilac-600 hover:bg-lilac-700 text-white font-extrabold text-base shadow-lilac-glow transition-all hover:-translate-y-0.5 active:scale-95">
+            <i data-lucide="sparkles" class="w-5 h-5"></i>
+            <span>Explorar Cardápio Interativo</span>
+          </a>
+
+          <button onclick="openARModal(1, 'camera')" class="inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-cream-50 hover:bg-lilac-50 text-cocoa-900 border-2 border-cocoa-900/15 hover:border-lilac-400 font-bold text-base shadow-sm transition-all hover:-translate-y-0.5 active:scale-95">
+            <i data-lucide="scan" class="w-5 h-5 text-lilac-600"></i>
+            <span>Testar Tamanho na Câmera (AR)</span>
+          </button>
+        </div>
+
+        <!-- Micro-provas de Qualidade & Ingredientes -->
+        <div class="pt-4 grid grid-cols-3 gap-3 sm:gap-5 max-w-xl border-t border-cocoa-900/10">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-cocoa-900 text-lilac-200 flex items-center justify-center shrink-0">
+              <i data-lucide="award" class="w-4 h-4"></i>
+            </div>
+            <div class="text-xs leading-snug">
+              <strong class="block text-cocoa-900 font-bold">100% Sicao & Nutella</strong>
+              <span class="text-cocoa-700/75">Ingredientes originais</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-lilac-100 text-lilac-700 flex items-center justify-center shrink-0">
+              <i data-lucide="heart-handshake" class="w-4 h-4"></i>
+            </div>
+            <div class="text-xs leading-snug">
+              <strong class="block text-cocoa-900 font-bold">Feito à Mão</strong>
+              <span class="text-cocoa-700/75">Fresco toda semana</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-caramel-400/25 text-cocoa-900 flex items-center justify-center shrink-0">
+              <i data-lucide="ruler" class="w-4 h-4"></i>
+            </div>
+            <div class="text-xs leading-snug">
+              <strong class="block text-cocoa-900 font-bold">Escala Real 1:1</strong>
+              <span class="text-cocoa-700/75">Veja em centímetros</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Coluna Direita: Vitrine Artística Neneco's em SVG Rico -->
+      <div class="lg:col-span-5 relative">
+        <div class="relative mx-auto max-w-md">
+          <!-- Moldura Principal Estilo Vitrine Boutique -->
+          <div class="relative bg-gradient-to-b from-lilac-100 via-cream-50 to-cream-100 rounded-[2.5rem] p-6 sm:p-8 border-2 border-lilac-200 shadow-boutique overflow-hidden">
+            <!-- Selo Giratório / Assinatura -->
+            <div class="flex items-center justify-between mb-3">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/90 border border-lilac-200 text-xs font-bold text-lilac-700">
+                ✨ Vitrine Assinatura
+              </span>
+              <span class="font-script text-xl text-cocoa-700">Feito com amor 💜</span>
+            </div>
+
+            <!-- Ilustração Vetorial Artística: Cone Trufado c/ Laço Lilás + Brownie Craquelado + Copo da Alegria -->
+            <div class="relative h-80 sm:h-96 flex items-center justify-center">
+              <svg viewBox="0 0 420 390" class="w-full h-full drop-shadow-xl animate-float" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Aura circular pastel -->
+                <circle cx="210" cy="195" r="150" fill="#EFE6FA" />
+                <circle cx="210" cy="195" r="122" stroke="#B594DC" stroke-width="1.5" stroke-dasharray="6 6" />
+
+                <!-- Prato de cerâmica artesanal na base -->
+                <ellipse cx="210" cy="336" rx="164" ry="28" fill="#EDE0D6" stroke="#2B150D" stroke-width="2.5"/>
+                <ellipse cx="210" cy="332" rx="142" ry="20" fill="#FCF8F4" stroke="#D4955A" stroke-width="1.5"/>
+
+                <!-- 1. COPO DA ALEGRIA (Esquerda) -->
+                <g transform="translate(38, 128)">
+                  <!-- Corpo do copo transparente -->
+                  <path d="M18 46H110L98 186C97 195 89 202 80 202H48C39 202 31 195 30 186L18 46Z" fill="#FFFDFB" stroke="#2B150D" stroke-width="2.5"/>
+                  <!-- Camada Nutella fundo -->
+                  <path d="M28 164H100L98 186C97 194 90 200 80 200H48C38 200 31 194 30 186L28 164Z" fill="#3B1D12"/>
+                  <!-- Camada Creme Ninho -->
+                  <path d="M25 126H103L100 165H28L25 126Z" fill="#FFF3D6"/>
+                  <!-- Camada Pedaços de Brownie -->
+                  <path d="M22 88H106L103 127H25L22 88Z" fill="#4A2518"/>
+                  <rect x="30" y="95" width="22" height="18" rx="3" fill="#2B150D"/>
+                  <rect x="58" y="98" width="26" height="19" rx="3" fill="#351B11"/>
+                  <!-- Camada Creme Ninho + Fios de Nutella -->
+                  <path d="M19 52H109L106 89H22L19 52Z" fill="#FFF6E3"/>
+                  <path d="M22 65C35 75 48 58 64 68C80 78 92 60 106 68" stroke="#2B150D" stroke-width="5" stroke-linecap="round"/>
+                  <!-- Topo Chantilly / Brigadeiro & Morango/Docinho -->
+                  <path d="M14 46C14 26 36 16 64 16C92 16 114 26 114 46H14Z" fill="#3B1D12" stroke="#2B150D" stroke-width="2.5"/>
+                  <!-- Granulados nobres no topo -->
+                  <circle cx="45" cy="30" r="3" fill="#D4955A"/>
+                  <circle cx="62" cy="25" r="3.2" fill="#B594DC"/>
+                  <circle cx="80" cy="31" r="3" fill="#D4955A"/>
+                  <circle cx="54" cy="36" r="2.8" fill="#FCF8F4"/>
+                  <circle cx="72" cy="37" r="2.8" fill="#B594DC"/>
+                  <!-- Adesivo Lilás Neneco's no Copo -->
+                  <circle cx="64" cy="128" r="24" fill="#EFE6FA" stroke="#9366C7" stroke-width="2"/>
+                  <text x="64" y="126" text-anchor="middle" fill="#2B150D" font-size="7.5" font-weight="800" font-family="Plus Jakarta Sans">NENECO'S</text>
+                  <text x="64" y="136" text-anchor="middle" fill="#9366C7" font-size="7" font-weight="700" font-family="Dancing Script">doces 💜</text>
+                  <!-- Borda da tampa -->
+                  <rect x="11" y="42" width="106" height="8" rx="4" fill="#FCF8F4" stroke="#2B150D" stroke-width="2"/>
+                </g>
+
+                <!-- 2. CONE TRUFADO RECHEADO COM LAÇO LILÁS (Centro-Direita Destaque) -->
+                <g transform="translate(215, 42)">
+                  <!-- Casquinha crocante -->
+                  <path d="M24 98L82 282L140 98H24Z" fill="#D99B5E" stroke="#2B150D" stroke-width="2.8" stroke-linejoin="round"/>
+                  <!-- Textura Waffle da casquinha -->
+                  <path d="M36 124L118 168M46 158L108 192M58 195L98 218M68 232L90 245" stroke="#8C5220" stroke-width="1.8" stroke-linecap="round"/>
+                  <path d="M128 124L46 168M118 158L56 192M106 195L66 218M95 232L73 245" stroke="#8C5220" stroke-width="1.8" stroke-linecap="round"/>
+
+                  <!-- Embalagem/Saquinho transparente + Fita Lilás Assinatura -->
+                  <path d="M44 162H120L100 226H64L44 162Z" fill="#EFE6FA" fill-opacity="0.88" stroke="#9366C7" stroke-width="2"/>
+                  <!-- Laço Lilás Neneco's -->
+                  <path d="M82 162C68 148 52 152 56 164C60 174 74 166 82 162Z" fill="#B594DC" stroke="#2B150D" stroke-width="2"/>
+                  <path d="M82 162C96 148 112 152 108 164C104 174 90 166 82 162Z" fill="#B594DC" stroke="#2B150D" stroke-width="2"/>
+                  <circle cx="82" cy="162" r="5.5" fill="#9366C7" stroke="#2B150D" stroke-width="2"/>
+                  <!-- Selo redondo no cone -->
+                  <circle cx="82" cy="194" r="20" fill="#FCF8F4" stroke="#B594DC" stroke-width="2"/>
+                  <text x="82" y="193" text-anchor="middle" fill="#2B150D" font-size="6.8" font-weight="800">NENECO'S</text>
+                  <text x="82" y="201" text-anchor="middle" fill="#9366C7" font-size="6" font-weight="700">DOCES</text>
+
+                  <!-- Topo super recheado de Chocolate Sicao escorrendo -->
+                  <path d="M16 96C16 60 44 36 82 36C120 36 148 60 148 96C148 106 140 112 133 108C126 104 124 122 115 122C105 122 104 106 94 108C85 110 85 126 75 126C65 126 65 108 54 108C45 108 43 121 34 118C25 115 16 107 16 96Z" fill="#2B150D" stroke="#1B0C07" stroke-width="2.5"/>
+                  <!-- Brilho ganache & flocos crocantes -->
+                  <path d="M40 62C54 48 76 46 96 52" stroke="#5E3424" stroke-width="4" stroke-linecap="round"/>
+                  <rect x="50" y="64" width="9" height="5" rx="2.5" transform="rotate(-18 50 64)" fill="#D4955A"/>
+                  <rect x="78" y="56" width="10" height="5" rx="2.5" transform="rotate(14 78 56)" fill="#B594DC"/>
+                  <rect x="104" y="68" width="9" height="5" rx="2.5" transform="rotate(28 104 68)" fill="#D4955A"/>
+                  <rect x="64" y="80" width="10" height="5" rx="2.5" transform="rotate(-8 64 80)" fill="#FCF8F4"/>
+                  <rect x="92" y="83" width="9" height="5" rx="2.5" transform="rotate(-24 92 83)" fill="#B594DC"/>
+                </g>
+
+                <!-- 3. BROWNIE SUPER RECHEADO (Frente Centro) -->
+                <g transform="translate(122, 232)">
+                  <!-- Base de brownie denso -->
+                  <rect x="12" y="34" width="132" height="72" rx="12" fill="#351B11" stroke="#2B150D" stroke-width="2.8"/>
+                  <!-- Veios craquelados da massa -->
+                  <path d="M24 58L48 66L68 56M88 74L114 64L132 72" stroke="#5A3121" stroke-width="2" stroke-linecap="round"/>
+                  <!-- Cobertura generosa de Ninho & Nutella em zigue-zague (fiel à foto do feed!) -->
+                  <rect x="18" y="20" width="120" height="24" rx="12" fill="#F9E5B4" stroke="#2B150D" stroke-width="2.2"/>
+                  <path d="M24 22C32 42 40 18 48 38C56 18 64 42 72 22C80 42 88 18 96 38C104 18 112 42 120 22C126 36 132 24 134 32" stroke="#2B150D" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <!-- Tag coração lilás no palitinho -->
+                  <line x1="78" y1="2" x2="78" y2="20" stroke="#2B150D" stroke-width="2.2"/>
+                  <path d="M78 6C78 6 70 0 70 -4C70 -7 72.5 -9 75 -9C76.8 -9 78 -7.5 78 -7.5C78 -7.5 79.2 -9 81 -9C83.5 -9 86 -7 86 -4C86 0 78 6 78 6Z" fill="#B594DC" stroke="#2B150D" stroke-width="1.8"/>
+                </g>
+              </svg>
+            </div>
+
+            <!-- Card Flutuante Interativo de Escala -->
+            <div class="bg-white/95 backdrop-blur-md rounded-2xl p-3.5 border border-lilac-200 flex items-center justify-between gap-3 shadow-sm">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-lilac-100 text-lilac-700 flex items-center justify-center shrink-0">
+                  <i data-lucide="camera" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <p class="text-xs font-extrabold text-cocoa-900">Qual o tamanho real do doce?</p>
+                  <p class="text-[11px] text-cocoa-700/80">Use sua câmera para ver em centímetros na mesa</p>
+                </div>
+              </div>
+              <button onclick="openARModal(1, 'camera')" class="px-3.5 py-2 rounded-xl bg-cocoa-900 hover:bg-lilac-600 text-white text-xs font-bold transition-colors shrink-0">
+                Abrir AR
+              </button>
+            </div>
+          </div>
+
+          <!-- Selo Flutuante Doce da Semana -->
+          <a href="#cardapio" onclick="setCategory('semana')" class="animate-float-delayed hidden sm:flex absolute -bottom-5 -left-6 bg-cocoa-900 text-cream-50 px-4 py-3 rounded-2xl border-2 border-lilac-400 shadow-cocoa-glow items-center gap-3 hover:scale-105 transition-transform">
+            <span class="text-2xl">✨</span>
+            <div class="leading-tight">
+              <span class="text-[10px] uppercase tracking-wider text-lilac-200 font-bold block">Toda Sexta-feira</span>
+              <span class="text-sm font-extrabold">Ver Doce da Semana</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAIXA MARQUEE INFINITA DE DIFERENCIAIS -->
+  <div class="bg-cocoa-900 text-cream-50 py-3.5 border-y-2 border-lilac-400/40 overflow-hidden select-none">
+    <div class="animate-marquee flex items-center gap-8 text-xs sm:text-sm font-extrabold tracking-widest uppercase">
+      <span>💜 FEITO COM AMOR</span>
+      <span class="text-lilac-400">•</span>
+      <span>🍫 CHOCOLATE NOBRE SICAO</span>
+      <span class="text-lilac-400">•</span>
+      <span>✨ MUITO RECHEIO ATÉ O FIM</span>
+      <span class="text-lilac-400">•</span>
+      <span>🍦 CASQUINHA CROCANTE BLINDADA</span>
+      <span class="text-lilac-400">•</span>
+      <span>🌰 NUTELLA & LEITE NINHO ORIGINAIS</span>
+      <span class="text-lilac-400">•</span>
+      <span>📍 SÃO PAULO - SP</span>
+      <span class="text-lilac-400">•</span>
+      <!-- Duplicado para loop contínuo perfeito -->
+      <span>💜 FEITO COM AMOR</span>
+      <span class="text-lilac-400">•</span>
+      <span>🍫 CHOCOLATE NOBRE SICAO</span>
+      <span class="text-lilac-400">•</span>
+      <span>✨ MUITO RECHEIO ATÉ O FIM</span>
+      <span class="text-lilac-400">•</span>
+      <span>🍦 CASQUINHA CROCANTE BLINDADA</span>
+      <span class="text-lilac-400">•</span>
+      <span>🌰 NUTELLA & LEITE NINHO ORIGINAIS</span>
+      <span class="text-lilac-400">•</span>
+      <span>📍 SÃO PAULO - SP</span>
+      <span class="text-lilac-400">•</span>
+    </div>
+  </div>
+
+  <!-- SEÇÃO 4 PILARES: FEITO COM AMOR EM CADA DETALHE -->
+  <section id="pilares" class="py-16 sm:py-24 px-4 sm:px-6 max-w-7xl mx-auto">
+    <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
+      <span class="inline-block px-3.5 py-1 rounded-full bg-lilac-100 text-lilac-700 text-xs font-extrabold uppercase tracking-wider mb-3">
+        Nossa Essência • @nenecos.doces
+      </span>
+      <h2 class="font-serif text-3xl sm:text-5xl font-bold text-cocoa-900">
+        Feito com <span class="font-script text-4xl sm:text-6xl text-lilac-600 font-normal">amor</span> em cada detalhe
+      </h2>
+      <p class="mt-3 text-cocoa-700/85 text-sm sm:text-base">
+        Cada receita da Neneco's Doces nasce para transformar o seu dia com textura impecável, frescor artesanal e recheio de verdade.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+      <!-- Pilar 1 -->
+      <div class="group bg-cream-100/70 hover:bg-white rounded-3xl p-6 border border-lilac-200/80 hover:border-lilac-400 shadow-sm hover:shadow-boutique transition-all duration-300">
+        <div class="w-12 h-12 rounded-2xl bg-lilac-100 group-hover:bg-lilac-600 text-lilac-700 group-hover:text-white flex items-center justify-center mb-5 transition-colors">
+          <i data-lucide="hand-heart" class="w-6 h-6"></i>
+        </div>
+        <h3 class="font-serif text-2xl font-bold text-cocoa-900 mb-2">Produção Artesanal</h3>
+        <p class="text-sm text-cocoa-700/85 leading-relaxed">
+          Tudo feito à mão, em pequenos lotes, com máximo cuidado, higiene e dedicação em cada etapa.
+        </p>
+      </div>
+
+      <!-- Pilar 2 -->
+      <div class="group bg-cream-100/70 hover:bg-white rounded-3xl p-6 border border-lilac-200/80 hover:border-lilac-400 shadow-sm hover:shadow-boutique transition-all duration-300">
+        <div class="w-12 h-12 rounded-2xl bg-lilac-100 group-hover:bg-lilac-600 text-lilac-700 group-hover:text-white flex items-center justify-center mb-5 transition-colors">
+          <i data-lucide="gem" class="w-6 h-6"></i>
+        </div>
+        <h3 class="font-serif text-2xl font-bold text-cocoa-900 mb-2">Ingredientes Selecionados</h3>
+        <p class="text-sm text-cocoa-700/85 leading-relaxed">
+          Trabalhamos exclusivamente com chocolate nobre <strong>Sicao</strong>, <strong>Nutella</strong> original, <strong>Leite Ninho</strong> Nestlé e Oreo.
+        </p>
+      </div>
+
+      <!-- Pilar 3 -->
+      <div class="group bg-cream-100/70 hover:bg-white rounded-3xl p-6 border border-lilac-200/80 hover:border-lilac-400 shadow-sm hover:shadow-boutique transition-all duration-300">
+        <div class="w-12 h-12 rounded-2xl bg-lilac-100 group-hover:bg-lilac-600 text-lilac-700 group-hover:text-white flex items-center justify-center mb-5 transition-colors">
+          <i data-lucide="layers" class="w-6 h-6"></i>
+        </div>
+        <h3 class="font-serif text-2xl font-bold text-cocoa-900 mb-2">Muito Recheio</h3>
+        <p class="text-sm text-cocoa-700/85 leading-relaxed">
+          Sem economia: recheios ultra cremosos, estruturados na manga de confeitar e generosos até a última mordida.
+        </p>
+      </div>
+
+      <!-- Pilar 4 -->
+      <div class="group bg-cream-100/70 hover:bg-white rounded-3xl p-6 border border-lilac-200/80 hover:border-lilac-400 shadow-sm hover:shadow-boutique transition-all duration-300">
+        <div class="w-12 h-12 rounded-2xl bg-lilac-100 group-hover:bg-lilac-600 text-lilac-700 group-hover:text-white flex items-center justify-center mb-5 transition-colors">
+          <i data-lucide="sparkles" class="w-6 h-6"></i>
+        </div>
+        <h3 class="font-serif text-2xl font-bold text-cocoa-900 mb-2">Casquinha Crocante</h3>
+        <p class="text-sm text-cocoa-700/85 leading-relaxed">
+          Crocante por fora e inesquecível por dentro: nossos cones são banhados internamente em chocolate nobre.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CARDÁPIO INTERATIVO COMPLETO + RAIO-X DE CAMADAS + AR -->
+  <section id="cardapio" class="py-16 sm:py-24 px-4 sm:px-6 bg-cream-100/80 border-y border-lilac-200/70">
+    <div class="max-w-7xl mx-auto">
+      <!-- Cabeçalho do Cardápio -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-lilac-100 border border-lilac-400/50 text-lilac-700 text-xs font-extrabold uppercase tracking-wider mb-3">
+            <span>🍫 Cardápio Interativo Oficial</span>
+          </div>
+          <h2 class="font-serif text-4xl sm:text-5xl font-bold text-cocoa-900">
+            Escolha sua <span class="font-script text-5xl sm:text-6xl text-lilac-600 font-normal">tentação</span> favorita
+          </h2>
+          <p class="mt-2 text-cocoa-700/85 text-sm sm:text-base max-w-2xl">
+            Personalize o recheio artesanal, ative o <strong>Raio-X de Camadas</strong> para conhecer por dentro ou clique em <strong>Ver Tamanho Real (AR)</strong> para projetar na câmera!
+          </p>
+        </div>
+
+        <!-- Legenda rápida UX -->
+        <div class="flex flex-wrap items-center gap-2.5 text-xs font-semibold text-cocoa-800 bg-white/80 px-4 py-2.5 rounded-2xl border border-lilac-200 self-start lg:self-end">
+          <span class="inline-flex items-center gap-1"><i data-lucide="layers" class="w-3.5 h-3.5 text-lilac-600"></i> Raio-X Interno</span>
+          <span class="text-lilac-300">|</span>
+          <span class="inline-flex items-center gap-1"><i data-lucide="camera" class="w-3.5 h-3.5 text-lilac-600"></i> Escala AR em cm</span>
+        </div>
+      </div>
+
+      <!-- Filtros de Categoria (Lei de Hick: agrupamento enxuto e escaneável) -->
+      <div id="categoryFilters" class="flex items-center gap-2.5 overflow-x-auto no-scrollbar pb-3 mb-8">
+        <button onclick="setCategory('todos')" data-cat="todos" class="cat-btn px-5 py-2.5 rounded-full text-sm font-bold whitespace-nowrap transition-all bg-cocoa-900 text-cream-50 shadow-sm">
+          Todos os Doces (8)
+        </button>
+        <button onclick="setCategory('semana')" data-cat="semana" class="cat-btn px-5 py-2.5 rounded-full text-sm font-bold whitespace-nowrap transition-all bg-white text-cocoa-800 border border-lilac-200 hover:border-lilac-400">
+          Doce da Semana ✨
+        </button>
+        <button onclick="setCategory('brownies')" data-cat="brownies" class="cat-btn px-5 py-2.5 rounded-full text-sm font-bold whitespace-nowrap transition-all bg-white text-cocoa-800 border border-lilac-200 hover:border-lilac-400">
+          Brownies Artesanais
+        </button>
+        <button onclick="setCategory('cones')" data-cat="cones" class="cat-btn px-5 py-2.5 rounded-full text-sm font-bold whitespace-nowrap transition-all bg-white text-cocoa-800 border border-lilac-200 hover:border-lilac-400">
+          Cones Recheados
+        </button>
+        <button onclick="setCategory('copos')" data-cat="copos" class="cat-btn px-5 py-2.5 rounded-full text-sm font-bold whitespace-nowrap transition-all bg-white text-cocoa-800 border border-lilac-200 hover:border-lilac-400">
+          Copos da Alegria
+        </button>
+        <button onclick="setCategory('especiais')" data-cat="especiais" class="cat-btn px-5 py-2.5 rounded-full text-sm font-bold whitespace-nowrap transition-all bg-white text-cocoa-800 border border-lilac-200 hover:border-lilac-400">
+          Cookies & Especiais
+        </button>
+      </div>
+
+      <!-- Grid Dinâmico de Produtos -->
+      <div id="menuGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        <!-- Renderizado via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- CRONOGRAMA OFICIAL INTELIGENTE DE VENDAS -->
+  <section id="cronograma" class="py-16 sm:py-24 px-4 sm:px-6 max-w-7xl mx-auto">
+    <div class="bg-gradient-to-br from-lilac-100 via-cream-50 to-lilac-50 rounded-[2.5rem] p-6 sm:p-12 border-2 border-lilac-200 shadow-boutique relative overflow-hidden">
+      <!-- Ornamento de fundo -->
+      <div class="pointer-events-none absolute -right-16 -bottom-16 w-72 h-72 rounded-full bg-lilac-400/20 blur-3xl"></div>
+
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 mb-10">
+        <div>
+          <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white border border-lilac-300 text-lilac-700 text-xs font-extrabold uppercase tracking-wider mb-3">
+            📅 Cronograma Oficial Neneco's
+          </span>
+          <h2 class="font-serif text-3xl sm:text-5xl font-bold text-cocoa-900">
+            Cronograma <span class="font-script text-4xl sm:text-6xl text-lilac-600 font-normal">de vendas!</span>
+          </h2>
+          <p class="mt-2 text-sm sm:text-base text-cocoa-700/85 max-w-xl">
+            Produzimos sob encomenda para garantir que seu doce esteja sempre ultra fresco, crocante e macio. Confira o status de hoje automaticamente:
+          </p>
+        </div>
+
+        <!-- Detector Inteligente do Dia Atual -->
+        <div class="bg-cocoa-900 text-cream-50 rounded-3xl p-5 sm:p-6 border border-lilac-400/50 shadow-cocoa-glow lg:max-w-sm shrink-0">
+          <div class="flex items-center gap-2 text-xs uppercase tracking-wider text-lilac-200 font-bold mb-1">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span id="todayWeekdayLabel">Hoje em São Paulo</span>
+          </div>
+          <p id="todayActionStatus" class="text-base sm:text-lg font-extrabold text-white leading-snug">
+            Carregando status da semana...
+          </p>
+          <p class="text-xs text-cream-200/80 mt-2">
+            Você já pode montar sua sacola agora e agendar sua retirada pelo WhatsApp!
+          </p>
+        </div>
+      </div>
+
+      <!-- 3 Cards do Cronograma (Fiéis ao post do Instagram) -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
+        <!-- Sexta, Sábado e Domingo -->
+        <div id="schedCardWeekend" class="bg-white/90 rounded-3xl p-6 border-2 border-lilac-200 transition-all relative">
+          <div class="flex items-center justify-between mb-4">
+            <div class="w-12 h-12 rounded-2xl bg-lilac-100 text-lilac-700 flex items-center justify-center">
+              <i data-lucide="calendar-check-2" class="w-6 h-6"></i>
+            </div>
+            <span id="badgeWeekend" class="hidden px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold">
+              ● ATIVO HOJE
+            </span>
+          </div>
+          <h3 class="font-serif text-2xl font-bold text-cocoa-900 mb-1.5">De Sexta, Sábado e Domingo</h3>
+          <p class="text-sm text-cocoa-700/90 leading-relaxed">
+            Recebemos <strong class="text-lilac-700">todos os pedidos e encomendas</strong> da semana para organizar nossa produção artesanal fresquinha.
+          </p>
+        </div>
+
+        <!-- Segunda a Quinta -->
+        <div id="schedCardWeekday" class="bg-white/90 rounded-3xl p-6 border-2 border-lilac-200 transition-all relative">
+          <div class="flex items-center justify-between mb-4">
+            <div class="w-12 h-12 rounded-2xl bg-lilac-100 text-lilac-700 flex items-center justify-center">
+              <i data-lucide="package-check" class="w-6 h-6"></i>
+            </div>
+            <span id="badgeWeekday" class="hidden px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold">
+              ● ATIVO HOJE
+            </span>
+          </div>
+          <h3 class="font-serif text-2xl font-bold text-cocoa-900 mb-1.5">Segunda a Quinta-feira</h3>
+          <p class="text-sm text-cocoa-700/90 leading-relaxed">
+            Realizamos a <strong class="text-lilac-700">disponibilização e retirada agendada</strong> dos pedidos feitos, no ponto e horário combinados em São Paulo - SP.
+          </p>
+        </div>
+
+        <!-- Toda Sexta-feira: Doce da Semana -->
+        <div id="schedCardFriday" class="bg-white/90 rounded-3xl p-6 border-2 border-lilac-200 transition-all relative">
+          <div class="flex items-center justify-between mb-4">
+            <div class="w-12 h-12 rounded-2xl bg-caramel-400/25 text-cocoa-900 flex items-center justify-center">
+              <i data-lucide="party-popper" class="w-6 h-6 text-caramel-600"></i>
+            </div>
+            <span id="badgeFriday" class="px-3 py-1 rounded-full bg-lilac-100 text-lilac-700 text-xs font-extrabold">
+              ✨ SPOILER NO AR
+            </span>
+          </div>
+          <h3 class="font-serif text-2xl font-bold text-cocoa-900 mb-1.5">Toda Sexta-feira</h3>
+          <p class="text-sm text-cocoa-700/90 leading-relaxed">
+            Revelamos o <strong class="text-lilac-700">Doce da Semana</strong> edição especial! Nesta semana: <strong>Quadradinho Trufado Oreo & Nutella</strong>.
+          </p>
+        </div>
+      </div>
+
+      <!-- Aviso transparente de Retirada -->
+      <div class="mt-6 bg-cream-100/90 border border-caramel-500/40 rounded-2xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+        <div class="flex items-start sm:items-center gap-3">
+          <span class="text-xl">📍</span>
+          <p class="text-xs sm:text-sm text-cocoa-800">
+            <strong>Informação Importante:</strong> Estamos em <strong>São Paulo - SP</strong> e <u>não trabalhamos com entrega via motoboy</u> para preservar a integridade dos doces. Combinamos o ponto e horário de retirada diretamente com você no WhatsApp!
+          </p>
+        </div>
+        <button onclick="openCheckoutModal()" class="px-4 py-2 rounded-xl bg-cocoa-900 hover:bg-lilac-600 text-white text-xs font-bold whitespace-nowrap transition-colors">
+          Agendar Meu Pedido
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- BANNER EXPERIÊNCIA AR / ESCALA 1:1 -->
+  <section class="py-10 px-4 sm:px-6 max-w-7xl mx-auto">
+    <div class="bg-cocoa-900 text-cream-50 rounded-[2.5rem] p-7 sm:p-12 border-2 border-lilac-400/40 shadow-cocoa-glow grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-8 space-y-4">
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-lilac-600/30 border border-lilac-400 text-lilac-200 text-xs font-bold uppercase tracking-wider">
+          📷 Tecnologia Interativa Neneco's
+        </span>
+        <h2 class="font-serif text-3xl sm:text-5xl font-bold text-white leading-tight">
+          Quer saber exatamente o tamanho da sua <span class="font-script text-4xl sm:text-6xl text-lilac-400 font-normal">felicidade?</span>
+        </h2>
+        <p class="text-sm sm:text-base text-cream-200/85 max-w-2xl leading-relaxed">
+          Chega de dúvida na hora de encomendar! Abra nosso <strong>Provador de Tamanho Real (AR)</strong> para projetar o doce na câmera do seu celular com régua em centímetros e calibração por cartão bancário, ou compare na mesa com uma xícara de café e lata 350ml.
+        </p>
+      </div>
+      <div class="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-3">
+        <button onclick="openARModal(5, 'camera')" class="w-full py-4 px-6 rounded-2xl bg-lilac-400 hover:bg-lilac-200 text-cocoa-900 font-extrabold text-sm sm:text-base flex items-center justify-center gap-2.5 transition-all shadow-lilac-glow">
+          <i data-lucide="camera" class="w-5 h-5"></i>
+          <span>Testar Câmera ao Vivo (AR)</span>
+        </button>
+        <button onclick="openARModal(5, 'scale')" class="w-full py-3.5 px-6 rounded-2xl bg-white/10 hover:bg-white/20 text-white border border-white/20 font-bold text-sm flex items-center justify-center gap-2.5 transition-all">
+          <i data-lucide="scale" class="w-4 h-4 text-lilac-300"></i>
+          <span>Abrir Comparador de Mesa 1:1</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER AFETIVO COM VERSÍCULO E ASSINATURA DA MARCA -->
+  <footer class="mt-16 bg-cocoa-900 text-cream-100 pt-16 pb-28 sm:pb-14 px-4 sm:px-6 border-t-4 border-lilac-400">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+        <!-- Marca & Essência -->
+        <div class="md:col-span-5 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-full bg-lilac-100 border-2 border-lilac-400 flex items-center justify-center">
+              <span class="text-xl">💜</span>
+            </div>
+            <div>
+              <span class="font-serif font-bold text-2xl text-white">Neneco's </span>
+              <span class="font-script text-2xl text-lilac-400">Doces</span>
+            </div>
+          </div>
+          <p class="text-sm text-cream-200/80 leading-relaxed max-w-sm">
+            Mais do que doces, criamos momentos especiais para adoçar a sua vida. Confeitaria 100% artesanal em São Paulo - SP.
+          </p>
+          <!-- Versículo Assinatura da Bio -->
+          <div class="inline-block bg-white/5 border border-lilac-400/30 rounded-2xl px-4 py-3">
+            <p class="font-serif italic text-base sm:text-lg text-lilac-200">
+              “Provem e vejam como o Senhor é bom.” 🤍
+            </p>
+            <span class="text-xs font-bold tracking-wider uppercase text-cream-200/70">Salmos 34:8</span>
+          </div>
+        </div>
+
+        <!-- Links Rápidos -->
+        <div class="md:col-span-3 space-y-3">
+          <h4 class="font-serif text-xl font-bold text-white">Experiência</h4>
+          <ul class="space-y-2 text-sm text-cream-200/80">
+            <li><a href="#cardapio" class="hover:text-lilac-300 transition-colors">Cardápio Completo</a></li>
+            <li><button onclick="setCategory('semana'); document.getElementById('cardapio').scrollIntoView({behavior:'smooth'})" class="hover:text-lilac-300 transition-colors">Doce da Semana ✨</button></li>
+            <li><button onclick="openARModal(1, 'camera')" class="hover:text-lilac-300 transition-colors">Provador Câmera AR</button></li>
+            <li><a href="#cronograma" class="hover:text-lilac-300 transition-colors">Cronograma de Vendas</a></li>
+          </ul>
+        </div>
+
+        <!-- Contato & Retirada -->
+        <div class="md:col-span-4 space-y-3">
+          <h4 class="font-serif text-xl font-bold text-white">Atendimento & Encomendas</h4>
+          <ul class="space-y-2.5 text-sm text-cream-200/85">
+            <li class="flex items-center gap-2.5">
+              <i data-lucide="map-pin" class="w-4 h-4 text-lilac-400 shrink-0"></i>
+              <span>São Paulo - SP (Retirada combinada • Não fazemos entrega)</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <i data-lucide="phone" class="w-4 h-4 text-lilac-400 shrink-0"></i>
+              <a href="https://wa.me/5511947264511" target="_blank" rel="noopener noreferrer" class="hover:text-lilac-300 font-semibold">(11) 94726-4511</a>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <i data-lucide="instagram" class="w-4 h-4 text-lilac-400 shrink-0"></i>
+              <a href="https://instagram.com/nenecos.doces" target="_blank" rel="noopener noreferrer" class="hover:text-lilac-300 font-semibold">@nenecos.doces</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-cream-200/60">
+        <p>© 2026 Neneco's Doces • Todos os direitos reservados.</p>
+        <p>Feito artesanalmente com 💜 em São Paulo - SP</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- BARRA FLUTUANTE MOBILE DA SACOLA (Mobile-First UX) -->
+  <div id="mobileCartBar" class="fixed bottom-4 inset-x-4 z-30 sm:hidden hidden">
+    <button onclick="toggleCartDrawer(true)" class="w-full bg-cocoa-900 text-cream-50 p-4 rounded-2xl shadow-cocoa-glow border-2 border-lilac-400 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <span id="mobileCartCount" class="w-8 h-8 rounded-xl bg-lilac-400 text-cocoa-900 font-extrabold text-sm flex items-center justify-center">0</span>
+        <div class="text-left leading-tight">
+          <span class="text-xs text-lilac-200 block font-semibold">Ver minha sacola</span>
+          <span class="text-sm font-extrabold">Finalizar Encomenda</span>
+        </div>
+      </div>
+      <span id="mobileCartTotal" class="font-extrabold text-base text-lilac-200">R$ 0,00</span>
+    </button>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- DRAWER LATERAL DA SACOLA DE PEDIDOS                                 -->
+  <!-- =================================================================== -->
+  <div id="cartDrawerBackdrop" onclick="toggleCartDrawer(false)" class="fixed inset-0 bg-cocoa-900/60 backdrop-blur-sm z-50 hidden opacity-0 transition-opacity duration-300"></div>
+
+  <aside id="cartDrawer" aria-label="Sacola de compras" class="fixed top-0 right-0 h-full w-full max-w-md bg-cream-50 z-50 shadow-2xl border-l border-lilac-200 transform translate-x-full transition-transform duration-300 flex flex-col">
+    <!-- Topo da Sacola -->
+    <div class="p-5 sm:p-6 bg-white border-b border-lilac-200 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-2xl bg-lilac-100 text-lilac-700 flex items-center justify-center">
+          <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h3 class="font-serif text-2xl font-bold text-cocoa-900 leading-none">Sua Sacola Doce</h3>
+          <span class="text-xs text-cocoa-700/75">Neneco's Doces • São Paulo - SP</span>
+        </div>
+      </div>
+      <button onclick="toggleCartDrawer(false)" aria-label="Fechar sacola" class="w-9 h-9 rounded-full bg-cream-100 hover:bg-lilac-100 text-cocoa-800 flex items-center justify-center transition-colors">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+    </div>
+
+    <!-- Lista de Itens -->
+    <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-5 space-y-3.5">
+      <!-- Renderizado via JS -->
+    </div>
+
+    <!-- Rodapé da Sacola -->
+    <div class="p-5 sm:p-6 bg-white border-t border-lilac-200 space-y-4">
+      <div class="bg-lilac-50 border border-lilac-200 rounded-xl p-3 flex items-start gap-2.5 text-xs text-cocoa-800">
+        <span>📍</span>
+        <span><strong>Retirada em São Paulo - SP:</strong> Na próxima etapa você escolhe o melhor dia e período para combinarmos no WhatsApp.</span>
+      </div>
+
+      <div class="flex items-center justify-between">
+        <span class="text-sm font-semibold text-cocoa-700">Subtotal estimado</span>
+        <span id="drawerSubtotal" class="font-serif text-3xl font-bold text-cocoa-900">R$ 0,00</span>
+      </div>
+
+      <button id="btnProceedCheckout" onclick="openCheckoutModal()" class="w-full py-4 px-6 rounded-2xl bg-lilac-600 hover:bg-lilac-700 disabled:opacity-45 disabled:pointer-events-none text-white font-extrabold text-base shadow-lilac-glow flex items-center justify-center gap-2 transition-all">
+        <span>Avançar para Finalizar Pedido</span>
+        <i data-lucide="arrow-right" class="w-5 h-5"></i>
+      </button>
+    </div>
+  </aside>
+
+  <!-- =================================================================== -->
+  <!-- MODAL PROVADOR DE TAMANHO REAL (CÂMERA AR + COMPARADOR ESCALA 1:1)  -->
+  <!-- =================================================================== -->
+  <div id="arModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-cocoa-900/75 backdrop-blur-md">
+    <div class="bg-cream-50 w-full max-w-4xl rounded-[2rem] border-2 border-lilac-300 shadow-2xl overflow-hidden flex flex-col max-h-[94vh]">
+      <!-- Header do Modal AR -->
+      <div class="px-5 py-4 bg-white border-b border-lilac-200 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-2xl bg-cocoa-900 text-lilac-300 flex items-center justify-center">
+            <i data-lucide="scan" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="font-serif text-xl sm:text-2xl font-bold text-cocoa-900 leading-tight">Provador de Tamanho Real (AR & Escala 1:1)</h3>
+            <p class="text-xs text-cocoa-700/80">Confira as dimensões reais em centímetros antes de pedir</p>
+          </div>
+        </div>
+
+        <!-- Seletor de Abas: Câmera AR vs Comparador de Mesa -->
+        <div class="flex items-center gap-2">
+          <div class="bg-cream-100 p-1 rounded-xl border border-lilac-200 flex text-xs font-bold">
+            <button id="tabBtnCamera" onclick="switchARTab('camera')" class="px-3.5 py-2 rounded-lg bg-cocoa-900 text-white transition-all flex items-center gap-1.5">
+              <i data-lucide="camera" class="w-3.5 h-3.5"></i>
+              <span>Câmera AR</span>
+            </button>
+            <button id="tabBtnScale" onclick="switchARTab('scale')" class="px-3.5 py-2 rounded-lg text-cocoa-800 hover:text-lilac-700 transition-all flex items-center gap-1.5">
+              <i data-lucide="ruler" class="w-3.5 h-3.5"></i>
+              <span>Comparador na Mesa</span>
+            </button>
+          </div>
+
+          <button onclick="closeARModal()" aria-label="Fechar provador AR" class="w-9 h-9 rounded-full bg-cream-100 hover:bg-lilac-100 text-cocoa-900 flex items-center justify-center">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Barra de Seleção Rápida de Doce dentro do AR -->
+      <div class="px-5 py-2.5 bg-lilac-50 border-b border-lilac-200 flex items-center justify-between gap-3 flex-wrap">
+        <div class="flex items-center gap-2 text-xs font-bold text-cocoa-800">
+          <span>Doce em exibição:</span>
+          <select id="arProductSelect" onchange="changeARProduct(this.value)" class="bg-white border border-lilac-300 rounded-xl px-3 py-1.5 text-xs font-extrabold text-cocoa-900 focus:outline-none focus:border-lilac-600">
+            <!-- Populado via JS -->
+          </select>
+        </div>
+        <div id="arDimensionBadge" class="text-xs font-extrabold text-lilac-700 bg-white px-3 py-1 rounded-full border border-lilac-200">
+          <!-- Ex: 13 cm × 5,5 cm • ~130g -->
+        </div>
+      </div>
+
+      <!-- Corpo Principal do Modal -->
+      <div class="flex-1 overflow-y-auto p-4 sm:p-6">
+        <!-- ABA 1: CÂMERA AO VIVO AR -->
+        <div id="arTabCamera" class="space-y-4">
+          <div id="arViewport" class="relative w-full h-[360px] sm:h-[430px] rounded-3xl bg-cocoa-900 overflow-hidden border-2 border-lilac-400/60 select-none">
+            <!-- Stream de Vídeo Real -->
+            <video id="arVideo" autoplay playsinline muted class="absolute inset-0 w-full h-full object-cover hidden"></video>
+
+            <!-- Fundo Fallback Elegante antes de ligar a câmera -->
+            <div id="arCameraPlaceholder" class="absolute inset-0 bg-gradient-to-br from-cocoa-900 via-cocoa-800 to-lilac-700/40 flex flex-col items-center justify-center p-6 text-center z-10">
+              <div class="w-16 h-16 rounded-2xl bg-lilac-400/20 border border-lilac-400 text-lilac-200 flex items-center justify-center mb-3">
+                <i data-lucide="camera" class="w-8 h-8"></i>
+              </div>
+              <h4 class="font-serif text-2xl font-bold text-white mb-1">Projete o Doce na Sua Mesa</h4>
+              <p class="text-xs sm:text-sm text-cream-200/85 max-w-md mb-4">
+                Ative sua câmera para visualizar o tamanho real em centímetros sobre a sua mesa ou mão. Você pode arrastar o doce pela tela!
+              </p>
+              <div class="flex flex-wrap items-center justify-center gap-2.5">
+                <button onclick="startARCamera()" class="px-5 py-3 rounded-xl bg-lilac-400 hover:bg-lilac-200 text-cocoa-900 font-extrabold text-sm flex items-center gap-2 shadow-lilac-glow transition-all">
+                  <i data-lucide="video" class="w-4 h-4"></i>
+                  <span>Ativar Minha Câmera</span>
+                </button>
+                <button onclick="switchARTab('scale')" class="px-4 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs transition-all">
+                  Usar Comparador sem Câmera
+                </button>
+              </div>
+              <p id="arCameraError" class="hidden mt-3 text-xs text-amber-200 bg-amber-950/70 border border-amber-400/40 px-3.5 py-2 rounded-xl max-w-md"></p>
+            </div>
+
+            <!-- Grade Régua Milimetrada Opcional -->
+            <div id="arRulerOverlay" class="absolute inset-0 ar-ruler-grid pointer-events-none opacity-60"></div>
+
+            <!-- Guia Opcional de Calibração Cartão Bancário (8,56cm x 5,4cm) -->
+            <div id="arCardGuide" class="hidden absolute bottom-4 left-4 pointer-events-none border-2 border-dashed border-emerald-300 bg-emerald-950/40 backdrop-blur-xs rounded-xl flex flex-col items-center justify-center text-emerald-200 text-[10px] font-bold text-center px-2">
+              <span>CARTÃO PADRÃO (1:1)</span>
+              <span>8,56 × 5,4 cm</span>
+            </div>
+
+            <!-- Objeto Doce Projetado Arrastável com Cotas Reais -->
+            <div id="arFloatingObject" class="hidden absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 cursor-grab active:cursor-grabbing z-20 touch-none">
+              <div class="relative flex items-center justify-center">
+                <!-- Cota Altura Lateral -->
+                <div class="absolute -left-11 inset-y-1 flex flex-col items-center justify-between text-[11px] font-extrabold text-white drop-shadow">
+                  <span class="w-2.5 h-0.5 bg-lilac-300"></span>
+                  <span id="arHeightLabel" class="bg-cocoa-900/85 px-1.5 py-0.5 rounded text-[10px] border border-lilac-400 whitespace-nowrap">13 cm</span>
+                  <span class="w-2.5 h-0.5 bg-lilac-300"></span>
+                </div>
+
+                <!-- Ilustração Vetorial HD do Doce em Escala -->
+                <div id="arSvgStage" class="drop-shadow-[0_20px_25px_rgba(0,0,0,0.65)] transition-transform duration-150"></div>
+
+                <!-- Cota Largura Inferior -->
+                <div class="absolute -bottom-7 inset-x-1 flex items-center justify-between text-[11px] font-extrabold text-white">
+                  <span class="h-2.5 w-0.5 bg-lilac-300"></span>
+                  <span id="arWidthLabel" class="bg-cocoa-900/85 px-2 py-0.5 rounded text-[10px] border border-lilac-400 whitespace-nowrap">5,5 cm</span>
+                  <span class="h-2.5 w-0.5 bg-lilac-300"></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Controles Flutuantes Superiores da Câmera -->
+            <div id="arLiveControls" class="hidden absolute top-3 inset-x-3 z-20 flex flex-wrap items-center justify-between gap-2">
+              <span class="px-3 py-1 rounded-full bg-cocoa-900/80 backdrop-blur-md text-white text-xs font-bold border border-lilac-400/50">
+                👆 Arraste o doce sobre a mesa
+              </span>
+              <div class="flex items-center gap-1.5">
+                <button onclick="toggleARGrid()" class="px-2.5 py-1.5 rounded-lg bg-cocoa-900/80 text-white text-xs font-semibold border border-white/20 hover:bg-lilac-600">
+                  Régua
+                </button>
+                <button onclick="toggleARCardGuide()" class="px-2.5 py-1.5 rounded-lg bg-emerald-900/85 text-emerald-100 text-xs font-semibold border border-emerald-400/40 hover:bg-emerald-700">
+                  Calibrar c/ Cartão
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Barra de Calibração de Distância & Slot Futuro WebXR 3D (.glb/.usdz) -->
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4 bg-white p-4 rounded-2xl border border-lilac-200 items-center">
+            <div class="md:col-span-7 space-y-1">
+              <div class="flex items-center justify-between text-xs font-bold text-cocoa-900">
+                <span>📏 Distância Câmera → Mesa (Calibração de Escala):</span>
+                <span id="arDistanceVal" class="text-lilac-700 font-extrabold">35 cm</span>
+              </div>
+              <input id="arDistanceSlider" type="range" min="20" max="60" value="35" oninput="updateARScale()" class="w-full accent-lilac-600 cursor-pointer" />
+              <p class="text-[11px] text-cocoa-700/75">
+                Dica: Ative "Calibrar c/ Cartão" e ajuste o controle até o retângulo verde coincidir com um cartão real na mesa.
+              </p>
+            </div>
+            <div class="md:col-span-5 bg-lilac-50 rounded-xl p-3 border border-lilac-200 flex items-center gap-3">
+              <div class="w-9 h-9 rounded-lg bg-lilac-200 text-cocoa-900 flex items-center justify-center shrink-0">
+                <i data-lucide="box" class="w-4 h-4"></i>
+              </div>
+              <div class="text-[11px] leading-snug text-cocoa-800">
+                <strong class="block text-cocoa-900">Arquitetura WebXR 3D Ready</strong>
+                Slot preparado para modelos fotogramétricos <code class="bg-white px-1 rounded">.glb / .usdz</code> de cada doce.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ABA 2: COMPARADOR DE ESCALA NA MESA (1:1 SEM CÂMERA) -->
+        <div id="arTabScale" class="hidden space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 bg-white p-3.5 rounded-2xl border border-lilac-200">
+            <span class="text-xs font-bold text-cocoa-800">Comparar lado a lado na mesma proporção matemática com:</span>
+            <div class="flex flex-wrap gap-1.5">
+              <button onclick="setReferenceObject('card')" data-ref="card" class="ref-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-cocoa-900 text-white">
+                💳 Cartão (8,5 cm)
+              </button>
+              <button onclick="setReferenceObject('cup')" data-ref="cup" class="ref-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-cream-100 text-cocoa-800 hover:bg-lilac-100">
+                ☕ Xícara Café (6 cm)
+              </button>
+              <button onclick="setReferenceObject('can')" data-ref="can" class="ref-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-cream-100 text-cocoa-800 hover:bg-lilac-100">
+                🥤 Lata 350ml (12,2 cm)
+              </button>
+              <button onclick="setReferenceObject('hand')" data-ref="hand" class="ref-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-cream-100 text-cocoa-800 hover:bg-lilac-100">
+                ✋ Palma da Mão (17 cm)
+              </button>
+            </div>
+          </div>
+
+          <!-- Palco Visual da Mesa com Régua Centimetrada -->
+          <div class="relative bg-gradient-to-b from-lilac-50 to-cream-100 rounded-3xl border-2 border-lilac-200 p-6 h-[330px] flex items-end justify-center gap-10 sm:gap-16 overflow-hidden">
+            <!-- Linhas horizontais de altura a cada 5cm -->
+            <div class="absolute inset-x-6 bottom-12 border-b-2 border-cocoa-900/30"></div>
+            <div class="absolute inset-x-6 bottom-[127px] border-b border-dashed border-lilac-400/50 text-[10px] font-bold text-lilac-700">5 cm</div>
+            <div class="absolute inset-x-6 bottom-[207px] border-b border-dashed border-lilac-400/50 text-[10px] font-bold text-lilac-700">10 cm</div>
+            <div class="absolute inset-x-6 bottom-[287px] border-b border-dashed border-lilac-400/50 text-[10px] font-bold text-lilac-700">15 cm</div>
+
+            <!-- Objeto Referência Renderizado em Proporção Exata (1cm = 16px) -->
+            <div class="relative z-10 flex flex-col items-center pb-6">
+              <div id="scaleRefVisual" class="flex items-end justify-center transition-all duration-300"></div>
+              <span id="scaleRefCaption" class="mt-2 text-xs font-bold text-cocoa-700 bg-white/90 px-2.5 py-0.5 rounded-full border border-lilac-200">Cartão 8,5 cm</span>
+            </div>
+
+            <!-- Doce Neneco's Renderizado na Mesma Proporção Exata (1cm = 16px) -->
+            <div class="relative z-10 flex flex-col items-center pb-6">
+              <div id="scaleProductVisual" class="flex items-end justify-center transition-all duration-300"></div>
+              <span id="scaleProductCaption" class="mt-2 text-xs font-extrabold text-cocoa-900 bg-lilac-200 px-3 py-0.5 rounded-full">Doce</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer do Modal AR com CTA Direto para Sacola -->
+      <div class="px-5 py-4 bg-white border-t border-lilac-200 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div id="arFooterInfo" class="text-xs sm:text-sm text-cocoa-800 text-center sm:text-left">
+          <!-- Peso + Porção -->
+        </div>
+        <button id="arAddToCartBtn" class="w-full sm:w-auto px-6 py-3 rounded-2xl bg-lilac-600 hover:bg-lilac-700 text-white font-extrabold text-sm shadow-lilac-glow flex items-center justify-center gap-2 transition-all">
+          <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+          <span>Adicionar este Doce à Sacola</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- MODAL FINALIZADOR DE PEDIDOS INTEGRADO AO WHATSAPP (11 947264511)   -->
+  <!-- =================================================================== -->
+  <div id="checkoutModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-cocoa-900/75 backdrop-blur-md">
+    <div class="bg-cream-50 w-full max-w-4xl rounded-[2rem] border-2 border-lilac-300 shadow-2xl overflow-hidden flex flex-col max-h-[94vh]">
+      <!-- Topo Checkout -->
+      <div class="px-6 py-4 bg-white border-b border-lilac-200 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-2xl bg-lilac-100 text-lilac-700 flex items-center justify-center">
+            <i data-lucide="send" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="font-serif text-2xl font-bold text-cocoa-900 leading-none">Finalizador de Pedido</h3>
+            <p class="text-xs text-cocoa-700/80 mt-0.5">Envio direto para o WhatsApp oficial da Neneco's Doces</p>
+          </div>
+        </div>
+        <button onclick="closeCheckoutModal()" aria-label="Fechar finalizador" class="w-9 h-9 rounded-full bg-cream-100 hover:bg-lilac-100 text-cocoa-900 flex items-center justify-center">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Conteúdo em 2 Colunas: Formulário UX sem atrito + Prévia em Tempo Real -->
+      <div class="flex-1 overflow-y-auto p-5 sm:p-7 grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Formulário de Dados Básicos -->
+        <form id="checkoutForm" onsubmit="submitOrderToWhatsApp(event)" class="lg:col-span-7 space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="custName" class="block text-xs font-extrabold uppercase tracking-wider text-cocoa-800 mb-1.5">
+                1. Seu Nome Completo *
+              </label>
+              <input id="custName" type="text" required placeholder="Ex: Mariana Silva" oninput="updateWhatsAppPreview()"
+                class="w-full px-4 py-3 rounded-xl bg-white border border-lilac-300 text-sm text-cocoa-900 font-medium focus:outline-none focus:border-lilac-600 focus:ring-2 focus:ring-lilac-200" />
+            </div>
+
+            <div>
+              <label for="custPhone" class="block text-xs font-extrabold uppercase tracking-wider text-cocoa-800 mb-1.5">
+                2. Seu WhatsApp com DDD *
+              </label>
+              <input id="custPhone" type="tel" required placeholder="(11) 99999-9999" maxlength="15" oninput="maskPhoneInput(this); updateWhatsAppPreview()"
+                class="w-full px-4 py-3 rounded-xl bg-white border border-lilac-300 text-sm text-cocoa-900 font-medium focus:outline-none focus:border-lilac-600 focus:ring-2 focus:ring-lilac-200" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="pickupDay" class="block text-xs font-extrabold uppercase tracking-wider text-cocoa-800 mb-1.5">
+                3. Dia Preferido p/ Retirada *
+              </label>
+              <select id="pickupDay" onchange="updateWhatsAppPreview()"
+                class="w-full px-4 py-3 rounded-xl bg-white border border-lilac-300 text-sm text-cocoa-900 font-semibold focus:outline-none focus:border-lilac-600">
+                <option value="Segunda-feira">Segunda-feira (Cronograma Oficial)</option>
+                <option value="Terça-feira">Terça-feira (Cronograma Oficial)</option>
+                <option value="Quarta-feira">Quarta-feira (Cronograma Oficial)</option>
+                <option value="Quinta-feira">Quinta-feira (Cronograma Oficial)</option>
+                <option value="Combinar data especial">Combinar data especial</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="pickupShift" class="block text-xs font-extrabold uppercase tracking-wider text-cocoa-800 mb-1.5">
+                4. Período Preferido *
+              </label>
+              <select id="pickupShift" onchange="updateWhatsAppPreview()"
+                class="w-full px-4 py-3 rounded-xl bg-white border border-lilac-300 text-sm text-cocoa-900 font-semibold focus:outline-none focus:border-lilac-600">
+                <option value="Tarde">Tarde</option>
+                <option value="Manhã">Manhã</option>
+                <option value="Noite">Noite</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-extrabold uppercase tracking-wider text-cocoa-800 mb-1.5">
+              5. Forma de Pagamento *
+            </label>
+            <div class="grid grid-cols-3 gap-2.5">
+              <label class="cursor-pointer">
+                <input type="radio" name="paymentMethod" value="PIX" checked onchange="updateWhatsAppPreview()" class="peer sr-only" />
+                <div class="text-center py-2.5 px-3 rounded-xl bg-white border-2 border-lilac-200 peer-checked:border-lilac-600 peer-checked:bg-lilac-50 text-xs font-extrabold text-cocoa-900 transition-all">
+                  💠 PIX
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="paymentMethod" value="Cartão na Retirada" onchange="updateWhatsAppPreview()" class="peer sr-only" />
+                <div class="text-center py-2.5 px-3 rounded-xl bg-white border-2 border-lilac-200 peer-checked:border-lilac-600 peer-checked:bg-lilac-50 text-xs font-extrabold text-cocoa-900 transition-all">
+                  💳 Cartão
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="paymentMethod" value="Dinheiro" onchange="updateWhatsAppPreview()" class="peer sr-only" />
+                <div class="text-center py-2.5 px-3 rounded-xl bg-white border-2 border-lilac-200 peer-checked:border-lilac-600 peer-checked:bg-lilac-50 text-xs font-extrabold text-cocoa-900 transition-all">
+                  💵 Dinheiro
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <div>
+            <label for="custNotes" class="block text-xs font-extrabold uppercase tracking-wider text-cocoa-800 mb-1.5">
+              6. Observações / Recado Especial (Opcional)
+            </label>
+            <textarea id="custNotes" rows="2" placeholder="Ex: É para presente, dúvida sobre o ponto de retirada em SP..." oninput="updateWhatsAppPreview()"
+              class="w-full px-4 py-2.5 rounded-xl bg-white border border-lilac-300 text-sm text-cocoa-900 focus:outline-none focus:border-lilac-600"></textarea>
+          </div>
+
+          <!-- Aviso Carinhoso sobre Retirada -->
+          <div class="bg-lilac-100/80 border border-lilac-400/60 rounded-2xl p-3.5 text-xs text-cocoa-900 leading-relaxed">
+            📍 <strong>Lembrete carinhoso:</strong> não realizamos entregas por motoboy. Após enviar o pedido, confirmaremos pelo WhatsApp <strong>(11) 94726-4511</strong> o ponto e horário exato de retirada em São Paulo - SP!
+          </div>
+
+          <div id="checkoutValidationMsg" class="hidden text-xs font-bold text-red-700 bg-red-100 border border-red-300 px-3.5 py-2.5 rounded-xl"></div>
+
+          <!-- Botões Finais -->
+          <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+            <button type="submit" class="flex-1 py-4 px-6 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm sm:text-base shadow-lg flex items-center justify-center gap-2.5 transition-all active:scale-95">
+              <i data-lucide="message-circle" class="w-5 h-5"></i>
+              <span>Enviar Pedido para o WhatsApp da Neneco's</span>
+            </button>
+            <button type="button" onclick="copyOrderSummary()" class="py-3.5 px-4 rounded-2xl bg-white hover:bg-lilac-50 text-cocoa-900 border border-lilac-300 font-bold text-xs flex items-center justify-center gap-1.5 transition-colors">
+              <i data-lucide="copy" class="w-4 h-4 text-lilac-600"></i>
+              <span>Copiar Resumo</span>
+            </button>
+          </div>
+        </form>
+
+        <!-- Coluna Direita: Pré-visualização em Tempo Real da Mensagem WhatsApp -->
+        <div class="lg:col-span-5 flex flex-col">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-cocoa-700">Prévia em Tempo Real da Mensagem</span>
+            <span class="text-[11px] font-bold text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full">WhatsApp • 11 94726-4511</span>
+          </div>
+          <div class="flex-1 bg-[#E7DFD5] rounded-2xl p-4 border border-cocoa-900/15 flex flex-col justify-between">
+            <div class="bg-white rounded-2xl rounded-tl-none p-4 shadow-sm text-xs text-cocoa-900 whitespace-pre-wrap font-sans leading-relaxed max-h-[340px] overflow-y-auto" id="whatsappLivePreview">
+              <!-- Atualizado em tempo real -->
+            </div>
+            <p class="text-[11px] text-cocoa-700/75 mt-3 text-center">
+              Ao clicar em enviar, o WhatsApp abrirá automaticamente com esta mensagem pronta!
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST DE FEEDBACK IMEDIATO (UX Feedback Law, zero alert()) -->
+  <div id="toastContainer" class="fixed top-20 right-4 z-[60] space-y-2 pointer-events-none"></div>
+
+  <!-- =================================================================== -->
+  <!-- JAVASCRIPT PRINCIPAL: DADOS, SVGS EXCLUSIVOS, AR, SACOLA & WHATSAPP -->
+  <!-- =================================================================== -->
+  <script>
+    const WHATSAPP_NUMBER = '5511947264511';
+
+    // Recheios autênticos extraídos das mangas de confeitar do Instagram @nenecos.doces
+    const FILLING_OPTIONS = [
+      'Nutella Pura',
+      'Leite Ninho c/ Nutella',
+      'Brigadeiro Gourmet Sicao',
+      'Maracujá Trufado',
+      'Doce de Leite Cremoso',
+      'Doce de Leite c/ Coco'
+    ];
+
+    // Gerador de Ilustrações SVG ultra apetitosas exclusivas para cada um dos 8 produtos
+    function getProductSVG(key) {
+      const svgs = {
+        cone: `
+          <svg viewBox="0 0 220 220" class="w-full h-full" fill="none">
+            <circle cx="110" cy="112" r="84" fill="#EFE6FA"/>
+            <path d="M72 86L110 198L148 86H72Z" fill="#D89A5B" stroke="#2B150D" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M80 106L136 135M88 132L128 154M96 158L120 172" stroke="#8C5220" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M140 106L84 135M132 132L92 154M124 158L100 172" stroke="#8C5220" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M84 128H136L123 168H97L84 128Z" fill="#EFE6FA" stroke="#9366C7" stroke-width="1.8"/>
+            <circle cx="110" cy="148" r="13" fill="#FCF8F4" stroke="#B594DC" stroke-width="1.5"/>
+            <text x="110" y="150" text-anchor="middle" fill="#2B150D" font-size="5.5" font-weight="800">NENECO'S</text>
+            <!-- Laço Lilás -->
+            <path d="M110 128C100 118 89 121 92 129C95 135 104 130 110 128Z" fill="#B594DC" stroke="#2B150D" stroke-width="1.6"/>
+            <path d="M110 128C120 118 131 121 128 129C125 135 116 130 110 128Z" fill="#B594DC" stroke="#2B150D" stroke-width="1.6"/>
+            <circle cx="110" cy="128" r="3.8" fill="#9366C7" stroke="#2B150D" stroke-width="1.5"/>
+            <!-- Topo Trufado Sicao -->
+            <path d="M64 84C64 56 83 38 110 38C137 38 156 56 156 84C156 92 149 96 144 93C139 90 137 103 130 103C123 103 122 92 115 93C109 94 108 105 101 105C94 105 94 92 86 92C80 92 78 101 72 99C67 97 64 91 64 84Z" fill="#2B150D"/>
+            <circle cx="92" cy="62" r="3" fill="#D4955A"/>
+            <circle cx="112" cy="55" r="3.2" fill="#B594DC"/>
+            <circle cx="128" cy="66" r="3" fill="#D4955A"/>
+            <circle cx="102" cy="73" r="2.8" fill="#FCF8F4"/>
+            <circle cx="122" cy="76" r="2.8" fill="#B594DC"/>
+          </svg>`,
+
+        brownieRecheado: `
+          <svg viewBox="0 0 220 220" class="w-full h-full" fill="none">
+            <circle cx="110" cy="112" r="84" fill="#EFE6FA"/>
+            <!-- Embalagem transparente base -->
+            <rect x="34" y="138" width="152" height="26" rx="10" fill="#FFFFFF" stroke="#DEC9F6" stroke-width="2"/>
+            <!-- Massa de Brownie Densa -->
+            <rect x="44" y="88" width="132" height="64" rx="10" fill="#351B11" stroke="#2B150D" stroke-width="2.5"/>
+            <path d="M56 114L82 122L106 112M120 128L148 118L164 125" stroke="#5A3121" stroke-width="2" stroke-linecap="round"/>
+            <!-- Cobertura Generosa Ninho + Fios de Nutella -->
+            <rect x="48" y="70" width="124" height="26" rx="12" fill="#F9E5B4" stroke="#2B150D" stroke-width="2.2"/>
+            <path d="M55 73C63 93 72 69 80 90C88 69 97 93 105 73C113 93 122 69 130 90C138 69 147 93 155 73C161 88 166 77 168 83" stroke="#2B150D" stroke-width="5" stroke-linecap="round"/>
+            <!-- Selo Lilás Neneco's no Topo -->
+            <circle cx="110" cy="46" r="18" fill="#EFE6FA" stroke="#9366C7" stroke-width="2"/>
+            <text x="110" y="45" text-anchor="middle" fill="#2B150D" font-size="5.8" font-weight="800">NENECO'S</text>
+            <text x="110" y="53" text-anchor="middle" fill="#9366C7" font-size="6" font-weight="700">doces 💜</text>
+          </svg>`,
+
+        brownieTradicional: `
+          <svg viewBox="0 0 220 220" class="w-full h-full" fill="none">
+            <circle cx="110" cy="112" r="84" fill="#F6EFEA"/>
+            <!-- Quadrado Craquelado Brilhante -->
+            <rect x="46" y="76" width="128" height="76" rx="10" fill="#3B1D12" stroke="#2B150D" stroke-width="2.6"/>
+            <!-- Topo Craquelado característico do chocolate Sicao -->
+            <path d="M52 84H168" stroke="#6E3F2C" stroke-width="4" stroke-linecap="round"/>
+            <path d="M58 98L86 110L114 96L142 112L162 100" stroke="#241009" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M64 126L96 118L126 132L156 120" stroke="#5A3121" stroke-width="2" stroke-linecap="round"/>
+            <!-- Gotas de chocolate derretido no centro -->
+            <ellipse cx="92" cy="116" rx="9" ry="5" fill="#1F0D07"/>
+            <ellipse cx="134" cy="114" rx="10" ry="5.5" fill="#1F0D07"/>
+            <path d="M110 60C110 60 101 53 101 48C101 44.5 104 42 107 42C109 42 110 44 110 44C110 44 111 42 113 42C116 42 119 44.5 119 48C119 53 110 60 110 60Z" fill="#B594DC"/>
+          </svg>`,
+
+        brownieAmendoim: `
+          <svg viewBox="0 0 220 220" class="w-full h-full" fill="none">
+            <circle cx="110" cy="112" r="84" fill="#F6EFEA"/>
+            <rect x="44" y="92" width="132" height="62" rx="10" fill="#351B11" stroke="#2B150D" stroke-width="2.5"/>
+            <!-- Cobertura Doce de Leite Cremoso -->
+            <path d="M46 92C46 74 62 66 82 68C98 62 122 62 138 68C158 66 174 74 174 92C174 100 162 104 150 100C138 106 122 104 110 100C98 104 82 106 70 100C58 104 46 100 46 92Z" fill="#C98243" stroke="#2B150D" stroke-width="2.3"/>
+            <!-- Chuva generosa de amendoim torrado triturado (fiel ao print!) -->
+            <circle cx="74" cy="82" r="4.5" fill="#F3CFA4" stroke="#2B150D" stroke-width="1.2"/>
+            <circle cx="90" cy="76" r="5" fill="#E8B982" stroke="#2B150D" stroke-width="1.2"/>
+            <circle cx="108" cy="83" r="4.8" fill="#F3CFA4" stroke="#2B150D" stroke-width="1.2"/>
+            <circle cx="125" cy="75" r="5" fill="#E8B982" stroke="#2B150D" stroke-width="1.2"/>
+            <circle cx="143" cy="83" r="4.5" fill="#F3CFA4" stroke="#2B150D" stroke-width="1.2"/>
+            <circle cx="84" cy="90" r="4.2" fill="#F6DEC0" stroke="#2B150D" stroke-width="1.2"/>
+            <circle cx="100" cy="91" r="4.4" fill="#E8B982" stroke="#2B150D" stroke-width="1.2"/>
+            <circle cx="118" cy="91" r="4.2" fill="#F6DEC0" stroke="#2B150D" stroke-width="1.2"/>
+            <circle cx="134" cy="89" r="4.5" fill="#E8B982" stroke="#2B150D" stroke-width="1.2"/>
+          </svg>`,
+
+        copoAlegria: `
+          <svg viewBox="0 0 220 220" class="w-full h-full" fill="none">
+            <circle cx="110" cy="112" r="84" fill="#EFE6FA"/>
+            <path d="M64 58H156L144 182C143 190 136 196 128 196H92C84 196 77 190 76 182L64 58Z" fill="#FFFDFB" stroke="#2B150D" stroke-width="2.5"/>
+            <path d="M74 160H146L144 182C143 189 136 194 128 194H92C84 194 77 189 76 182L74 160Z" fill="#2B150D"/>
+            <path d="M71 126H149L146 161H74L71 126Z" fill="#FFF2D2"/>
+            <path d="M68 92H152L149 127H71L68 92Z" fill="#432317"/>
+            <path d="M65 62H155L152 93H68L65 62Z" fill="#FFF7E5"/>
+            <!-- Topo Brigadeiro / Nutella & Granulado -->
+            <path d="M60 58C60 38 82 28 110 28C138 28 160 38 160 58H60Z" fill="#2B150D" stroke="#2B150D" stroke-width="2"/>
+            <circle cx="90" cy="43" r="3" fill="#D4955A"/>
+            <circle cx="110" cy="38" r="3.2" fill="#B594DC"/>
+            <circle cx="130" cy="44" r="3" fill="#D4955A"/>
+            <!-- Adesivo Lilás -->
+            <circle cx="110" cy="126" r="21" fill="#EFE6FA" stroke="#9366C7" stroke-width="2"/>
+            <text x="110" y="125" text-anchor="middle" fill="#2B150D" font-size="6.5" font-weight="800">NENECO'S</text>
+            <text x="110" y="134" text-anchor="middle" fill="#9366C7" font-size="6.5" font-weight="700">Alegria 💜</text>
+            <rect x="58" y="54" width="104" height="7" rx="3.5" fill="#FCF8F4" stroke="#2B150D" stroke-width="2"/>
+          </svg>`,
+
+        quadradinhoOreo: `
+          <svg viewBox="0 0 220 220" class="w-full h-full" fill="none">
+            <circle cx="110" cy="112" r="84" fill="#EFE6FA"/>
+            <!-- Casquinha Chocolate Branco Cookies & Cream (fiel à foto cortada ao meio do feed!) -->
+            <rect x="42" y="74" width="136" height="78" rx="12" fill="#FBF7F0" stroke="#2B150D" stroke-width="2.6"/>
+            <!-- Pontinhos crocantes de Oreo no chocolate branco -->
+            <circle cx="58" cy="88" r="2.5" fill="#2B150D"/>
+            <circle cx="162" cy="92" r="3" fill="#2B150D"/>
+            <circle cx="152" cy="138" r="2.5" fill="#2B150D"/>
+            <circle cx="56" cy="136" r="2.8" fill="#2B150D"/>
+            <circle cx="112" cy="82" r="2.3" fill="#2B150D"/>
+            <!-- Corte transversal revelando Nutella cremosa + Biscoito Oreo inteiro -->
+            <rect x="62" y="92" width="96" height="46" rx="8" fill="#3B1D12" stroke="#2B150D" stroke-width="2"/>
+            <!-- Biscoito Oreo no centro -->
+            <rect x="78" y="103" width="64" height="8" rx="4" fill="#1C1917"/>
+            <rect x="82" y="111" width="56" height="7" rx="3.5" fill="#FFFDFB"/>
+            <rect x="78" y="118" width="64" height="8" rx="4" fill="#1C1917"/>
+            <!-- Selo Doce da Semana -->
+            <rect x="68" y="42" width="84" height="20" rx="10" fill="#9366C7"/>
+            <text x="110" y="55" text-anchor="middle" fill="#FFFFFF" font-size="8" font-weight="800">✨ DOCE DA SEMANA</text>
+          </svg>`,
+
+        limaoPote: `
+          <svg viewBox="0 0 220 220" class="w-full h-full" fill="none">
+            <circle cx="110" cy="112" r="84" fill="#EFE6FA"/>
+            <!-- Pote quadrado transparente com chantilly frisado e biscoito redondo no centro (idêntico ao post viral de 1.397 views!) -->
+            <rect x="44" y="88" width="132" height="74" rx="16" fill="#F4F9EC" stroke="#2B150D" stroke-width="2.5"/>
+            <!-- Base crocante -->
+            <path d="M46 144H174V148C174 155 168 160 160 160H60C52 160 46 155 46 148V144Z" fill="#D4955A"/>
+            <!-- Rosetas de Chantilly Artesanal -->
+            <circle cx="64" cy="88" r="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.8"/>
+            <circle cx="88" cy="86" r="17" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.8"/>
+            <circle cx="112" cy="86" r="17" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.8"/>
+            <circle cx="136" cy="86" r="17" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.8"/>
+            <circle cx="156" cy="88" r="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.8"/>
+            <!-- Raspas frescas de limão -->
+            <path d="M64 84L69 81M148 83L153 87M82 94L87 92M134 94L139 91" stroke="#65A30D" stroke-width="2.4" stroke-linecap="round"/>
+            <!-- Biscoito Maria/Tortinha Redonda no topo -->
+            <circle cx="110" cy="78" r="22" fill="#D99B5E" stroke="#2B150D" stroke-width="2.2"/>
+            <circle cx="110" cy="78" r="15" fill="#ECFCCB"/>
+          </svg>`,
+
+        cookie: `
+          <svg viewBox="0 0 220 220" class="w-full h-full" fill="none">
+            <circle cx="110" cy="112" r="84" fill="#F6EFEA"/>
+            <!-- Cookie Amanteigado Dourado -->
+            <circle cx="110" cy="114" r="58" fill="#D9A066" stroke="#2B150D" stroke-width="2.6"/>
+            <circle cx="110" cy="114" r="50" stroke="#C18347" stroke-width="1.5" stroke-dasharray="6 6"/>
+            <!-- Gotas generosas de Chocolate Nobre Sicao -->
+            <circle cx="86" cy="92" r="7.5" fill="#2B150D"/>
+            <circle cx="128" cy="86" r="8.5" fill="#2B150D"/>
+            <circle cx="142" cy="118" r="7.5" fill="#2B150D"/>
+            <circle cx="76" cy="126" r="8" fill="#2B150D"/>
+            <circle cx="112" cy="142" r="8.5" fill="#2B150D"/>
+            <circle cx="108" cy="110" r="7" fill="#3B1D12"/>
+            <!-- Adesivo Lilás da Embalagem -->
+            <circle cx="148" cy="70" r="18" fill="#EFE6FA" stroke="#9366C7" stroke-width="2"/>
+            <text x="148" y="72" text-anchor="middle" fill="#2B150D" font-size="5.5" font-weight="800">NENECO'S</text>
+          </svg>`
+      };
+      return svgs[key] || svgs.cone;
+    }
+
+    // Catálogo Oficial Completo Neneco's Doces (com medidas reais em cm para o AR e Raio-X)
+    const products = [
+      {
+        id: 1,
+        name: "Cone Trufado Clássico & Duo",
+        category: "cones",
+        isWeekSpecial: false,
+        badge: "Campeão de Pedidos 💜",
+        price: 13.00,
+        svgKey: "cone",
+        hasFillingChoice: true,
+        defaultFilling: "Leite Ninho c/ Nutella",
+        heightCm: 13.0,
+        widthCm: 5.5,
+        depthCm: 5.5,
+        weightLabel: "~130g",
+        dimensionsText: "13 cm altura × 5,5 cm diâmetro",
+        portionText: "Porção individual super generosa",
+        description: "Casquinha crocante banhada por dentro no chocolate nobre Sicao, recheio ultra cremoso até a pontinha e embalagem com laço lilás.",
+        layers: [
+          "Topo trufado Sicao c/ granulado ou amendoim",
+          "Recheio artesanal cremoso até a ponta",
+          "Blindagem interna de chocolate nobre Sicao",
+          "Casquinha crocante fresquinha"
+        ]
+      },
+      {
+        id: 6,
+        name: "Quadradinho Trufado Oreo & Nutella",
+        category: "semana",
+        isWeekSpecial: true,
+        badge: "Doce da Semana ✨",
+        price: 16.00,
+        svgKey: "quadradinhoOreo",
+        hasFillingChoice: false,
+        defaultFilling: "Nutella Pura + Biscoito Oreo Inteiro",
+        heightCm: 3.2,
+        widthCm: 7.5,
+        depthCm: 7.5,
+        weightLabel: "~140g",
+        dimensionsText: "7,5 cm × 7,5 cm × 3,2 cm",
+        portionText: "Edição especial revelada na Sexta!",
+        description: "Casquinha de chocolate branco nobre com pedacinhos de Oreo, recheada com biscoito Oreo inteiro mergulhado em muita Nutella pura.",
+        layers: [
+          "Casquinha chocolate branco Cookies & Cream",
+          "Camada dupla de Nutella original",
+          "Biscoito Oreo inteiro crocante no centro",
+          "Base selada em chocolate branco nobre"
+        ]
+      },
+      {
+        id: 2,
+        name: "Brownie Super Recheado",
+        category: "brownies",
+        isWeekSpecial: false,
+        badge: "Cobertura Generosa",
+        price: 14.00,
+        svgKey: "brownieRecheado",
+        hasFillingChoice: true,
+        defaultFilling: "Leite Ninho c/ Nutella",
+        heightCm: 3.8,
+        widthCm: 7.0,
+        depthCm: 7.0,
+        weightLabel: "~125g",
+        dimensionsText: "7 cm × 7 cm × 3,8 cm",
+        portionText: "Embalagem individual com selo lilás",
+        description: "Massa densa e chocolatuda por dentro com casquinha craquelada, coberta com fios super generosos de recheio na manga de confeitar.",
+        layers: [
+          "Fios generosos de Nutella / cobertura dupla",
+          "Camada alta de recheio artesanal à escolha",
+          "Casquinha fina e brilhante craquelada",
+          "Massa úmida feita com chocolate Sicao"
+        ]
+      },
+      {
+        id: 5,
+        name: "Copo da Alegria Neneco's (250ml)",
+        category: "copos",
+        isWeekSpecial: false,
+        badge: "250ml de Pura Felicidade",
+        price: 19.00,
+        svgKey: "copoAlegria",
+        hasFillingChoice: true,
+        defaultFilling: "Leite Ninho c/ Nutella",
+        heightCm: 11.0,
+        widthCm: 7.8,
+        depthCm: 7.8,
+        weightLabel: "250ml (~210g)",
+        dimensionsText: "11 cm altura × 7,8 cm topo",
+        portionText: "Sobremesa completa em camadas",
+        description: "Camadas intercaladas de cubos de brownie úmido, creme aveludado de Leite Ninho, Nutella pura e finalização gourmet no topo.",
+        layers: [
+          "Topo gourmet trufado + confeitos nobres",
+          "Creme aveludado artesanal",
+          "Cubos generosos de Brownie Sicao",
+          "Base cremosa de Nutella / Brigadeiro"
+        ]
+      },
+      {
+        id: 4,
+        name: "Brownie Doce de Leite & Amendoim",
+        category: "brownies",
+        isWeekSpecial: false,
+        badge: "Crocância & Cremoso",
+        price: 14.50,
+        svgKey: "brownieAmendoim",
+        hasFillingChoice: false,
+        defaultFilling: "Doce de Leite Cremoso & Amendoim",
+        heightCm: 3.8,
+        widthCm: 7.0,
+        depthCm: 7.0,
+        weightLabel: "~130g",
+        dimensionsText: "7 cm × 7 cm × 3,8 cm",
+        portionText: "Equilíbrio perfeito doce + torrado",
+        description: "Nosso brownie artesanal chocolatudo coberto com doce de leite super cremoso e chuva abundante de amendoim torrado triturado.",
+        layers: [
+          "Chuva de amendoim torrado crocante",
+          "Doce de leite cremoso em bico",
+          "Casquinha craquelada artesanal",
+          "Brownie denso 100% chocolate Sicao"
+        ]
+      },
+      {
+        id: 3,
+        name: "Brownie Tradicional Craquelado",
+        category: "brownies",
+        isWeekSpecial: false,
+        badge: "Clássico Sicao",
+        price: 9.50,
+        svgKey: "brownieTradicional",
+        hasFillingChoice: false,
+        defaultFilling: "Puro Chocolate Nobre Sicao",
+        heightCm: 2.8,
+        widthCm: 6.5,
+        depthCm: 6.5,
+        weightLabel: "~85g",
+        dimensionsText: "6,5 cm × 6,5 cm × 2,8 cm",
+        portionText: "Ideal para acompanhar um café!",
+        description: "Uma das 3 formas de dizer 'Eu te amo': o autêntico brownie chocolatudo Sicao, úmido no centro e com casquinha craquelada perfeita.",
+        layers: [
+          "Casquinha craquelada fina e brilhante",
+          "Interior intenso e úmido (fudgy)",
+          "Chocolate nobre Sicao Meio Amargo",
+          "Toque artesanal amanteigado"
+        ]
+      },
+      {
+        id: 7,
+        name: "Sobremesa Cremosa de Limão no Pote",
+        category: "especiais",
+        isWeekSpecial: false,
+        badge: "Refrescante & Aerada",
+        price: 16.50,
+        svgKey: "limaoPote",
+        hasFillingChoice: false,
+        defaultFilling: "Mousse de Limão, Chantilly & Biscoito",
+        heightCm: 4.8,
+        widthCm: 10.0,
+        depthCm: 10.0,
+        weightLabel: "~200g",
+        dimensionsText: "10 cm × 10 cm × 4,8 cm",
+        portionText: "Pote individual bem servido",
+        description: "A conta matemática da felicidade: mousse aerado de limão com rosetas de chantilly artesanal, raspas frescas e tortinha crocante no topo.",
+        layers: [
+          "Biscoito crocante & raspas frescas de limão",
+          "Rosetas de chantilly leve artesanal",
+          "Mousse cremoso de limão selecionado",
+          "Base amanteigada de biscoito"
+        ]
+      },
+      {
+        id: 8,
+        name: "Cookie Artesanal Gotas Nobres",
+        category: "especiais",
+        isWeekSpecial: false,
+        badge: "Assado Fresquinho",
+        price: 11.00,
+        svgKey: "cookie",
+        hasFillingChoice: false,
+        defaultFilling: "Gotas de Chocolate Nobre Sicao",
+        heightCm: 2.2,
+        widthCm: 9.0,
+        depthCm: 9.0,
+        weightLabel: "~95g",
+        dimensionsText: "9 cm diâmetro × 2,2 cm altura",
+        portionText: "Embalado individualmente c/ selo lilás",
+        description: "Massa amanteigada estilo Nova York, dourada por fora e macia no centro, recheada de gotas generosas de chocolate nobre Sicao.",
+        layers: [
+          "Gotas generosas de chocolate Sicao",
+          "Borda dourada levemente crocante",
+          "Centro macio e amanteigado",
+          "Toque de baunilha e açúcar mascavo"
+        ]
+      }
+    ];
+
+    // Estado da Aplicação
+    let activeCategory = 'todos';
+    let selectedFillings = {}; // productId -> filling
+    let openXrayIds = {};      // productId -> boolean
+    let cart = [];             // [{ cartKey, id, name, filling, price, qty, svgKey }]
+
+    // Estado Provador AR
+    let currentARProductId = 1;
+    let currentARTab = 'camera';
+    let currentRefObject = 'card';
+    let mediaStream = null;
+    let showARGrid = true;
+    let showARCard = false;
+
+    // Formatação Monetária BRL
+    function formatBRL(val) {
+      return val.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    // Toast Notification (UX Feedback Imediato sem alert())
+    function showToast(message, icon = '💜') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      toast.className = 'pointer-events-auto bg-cocoa-900 text-cream-50 px-4 py-3 rounded-2xl border-2 border-lilac-400 shadow-cocoa-glow flex items-center gap-2.5 text-xs sm:text-sm font-bold transform transition-all duration-300 translate-x-6 opacity-0';
+      toast.innerHTML = `<span class="text-base">${icon}</span><span>${message}</span>`;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-x-6', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('translate-x-6', 'opacity-0');
+        setTimeout(() => toast.remove(), 300);
+      }, 3000);
+    }
+
+    // =====================================================================
+    // DETECTOR AUTOMÁTICO DO CRONOGRAMA DA SEMANA
+    // =====================================================================
+    function initSmartSchedule() {
+      const now = new Date();
+      const day = now.getDay(); // 0=Dom, 1=Seg, 2=Ter, 3=Qua, 4=Qui, 5=Sex, 6=Sáb
+      const dayNames = ['Domingo', 'Segunda-feira', 'Terça-feira', 'Quarta-feira', 'Quinta-feira', 'Sexta-feira', 'Sábado'];
+
+      const navBadgeText = document.getElementById('liveScheduleText');
+      const todayLabel = document.getElementById('todayWeekdayLabel');
+      const todayStatus = document.getElementById('todayActionStatus');
+
+      todayLabel.textContent = `Hoje é ${dayNames[day]} • São Paulo`;
+
+      const cardWeekend = document.getElementById('schedCardWeekend');
+      const cardWeekday = document.getElementById('schedCardWeekday');
+      const cardFriday = document.getElementById('schedCardFriday');
+
+      if (day === 5 || day === 6 || day === 0) {
+        // Sexta, Sábado ou Domingo -> Recebimento Oficial de Pedidos
+        navBadgeText.textContent = 'Encomendas Abertas Hoje!';
+        todayStatus.textContent = day === 5
+          ? '✨ Sextou! Dia do Doce da Semana + Recebimento de Encomendas aberto!'
+          : '💜 Estamos recebendo todos os pedidos da semana hoje!';
+        cardWeekend.classList.add('border-lilac-600', 'shadow-lilac-glow');
+        document.getElementById('badgeWeekend').classList.remove('hidden');
+        if (day === 5) {
+          cardFriday.classList.add('border-lilac-600');
+        }
+      } else {
+        // Segunda a Quinta -> Retiradas Agendadas + Pré-reserva
+        navBadgeText.textContent = 'Dia de Retiradas • Agende já';
+        todayStatus.textContent = '📦 Hoje é dia de retirada dos pedidos fresquinhos! Já deixe sua próxima encomenda reservada.';
+        cardWeekday.classList.add('border-lilac-600', 'shadow-lilac-glow');
+        document.getElementById('badgeWeekday').classList.remove('hidden');
+      }
+    }
+
+    // =====================================================================
+    // RENDERIZAÇÃO DO CARDÁPIO INTERATIVO + RAIO-X DE CAMADAS
+    // =====================================================================
+    function setCategory(cat) {
+      activeCategory = cat;
+      document.querySelectorAll('.cat-btn').forEach(btn => {
+        if (btn.dataset.cat === cat) {
+          btn.className = 'cat-btn px-5 py-2.5 rounded-full text-sm font-bold whitespace-nowrap transition-all bg-cocoa-900 text-cream-50 shadow-sm';
+        } else {
+          btn.className = 'cat-btn px-5 py-2.5 rounded-full text-sm font-bold whitespace-nowrap transition-all bg-white text-cocoa-800 border border-lilac-200 hover:border-lilac-400';
+        }
+      });
+      renderMenu();
+    }
+
+    function toggleXray(productId) {
+      openXrayIds[productId] = !openXrayIds[productId];
+      renderMenu();
+    }
+
+    function updateProductFilling(productId, value) {
+      selectedFillings[productId] = value;
+    }
+
+    function renderMenu() {
+      const grid = document.getElementById('menuGrid');
+      const filtered = products.filter(p => {
+        if (activeCategory === 'todos') return true;
+        if (activeCategory === 'semana') return p.isWeekSpecial;
+        return p.category === activeCategory;
+      });
+
+      grid.innerHTML = filtered.map(p => {
+        const currentFilling = selectedFillings[p.id] || p.defaultFilling;
+        const isXrayOpen = !!openXrayIds[p.id];
+
+        return `
+          <article class="group bg-white rounded-[2rem] border-2 ${p.isWeekSpecial ? 'border-lilac-400 ring-4 ring-lilac-200/50' : 'border-lilac-200/80 hover:border-lilac-400'} shadow-sm hover:shadow-boutique transition-all duration-300 flex flex-col overflow-hidden">
+            <!-- Área Visual + Badges + Raio-X -->
+            <div class="relative h-56 bg-gradient-to-b from-cream-50 to-cream-100/70 p-4 flex items-center justify-center overflow-hidden">
+              <!-- Badge Superior -->
+              <span class="absolute top-3.5 left-3.5 z-10 px-3 py-1 rounded-full text-[11px] font-extrabold ${p.isWeekSpecial ? 'bg-lilac-600 text-white shadow-sm' : 'bg-white/90 text-cocoa-900 border border-lilac-200'}">
+                ${p.badge}
+              </span>
+
+              <!-- Botão Toggle Raio-X de Camadas -->
+              <button onclick="toggleXray(${p.id})" title="Ver camadas internas do doce"
+                class="absolute top-3.5 right-3.5 z-20 px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold flex items-center gap-1 transition-all ${isXrayOpen ? 'bg-cocoa-900 text-lilac-300' : 'bg-white/90 hover:bg-lilac-100 text-cocoa-800 border border-lilac-200'}">
+                <i data-lucide="layers" class="w-3.5 h-3.5"></i>
+                <span>${isXrayOpen ? 'Fechar Raio-X' : 'Raio-X'}</span>
+              </button>
+
+              <!-- Ilustração Vetorial do Produto -->
+              <div class="w-44 h-44 group-hover:scale-105 transition-transform duration-300">
+                ${getProductSVG(p.svgKey)}
+              </div>
+
+              <!-- Overlay Raio-X de Camadas Internas -->
+              <div class="${isXrayOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'} absolute inset-0 z-10 bg-cocoa-900/95 text-cream-50 p-4 flex flex-col justify-center transition-opacity duration-200">
+                <p class="text-[11px] uppercase tracking-wider text-lilac-300 font-extrabold mb-2">
+                  🔬 Raio-X de Camadas (${p.weightLabel})
+                </p>
+                <ol class="space-y-1.5 text-xs">
+                  ${p.layers.map((layer, idx) => `
+                    <li class="flex items-start gap-2">
+                      <span class="w-4 h-4 rounded-full bg-lilac-400 text-cocoa-900 font-extrabold text-[10px] flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
+                      <span class="text-cream-100 leading-snug">${layer}</span>
+                    </li>
+                  `).join('')}
+                </ol>
+                <div class="mt-2.5 pt-2 border-t border-white/15 text-[11px] text-lilac-200 font-semibold">
+                  📏 ${p.dimensionsText}
+                </div>
+              </div>
+            </div>
+
+            <!-- Corpo do Card -->
+            <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+              <div>
+                <div class="flex items-start justify-between gap-2 mb-1.5">
+                  <h3 class="font-serif text-2xl font-bold text-cocoa-900 leading-tight">${p.name}</h3>
+                </div>
+                <p class="text-xs text-cocoa-700/85 leading-relaxed mb-3">
+                  ${p.description}
+                </p>
+
+                <!-- Pílula de Medidas & Peso -->
+                <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-cream-100 text-[11px] font-bold text-cocoa-800">
+                  <span>⚖️ ${p.weightLabel}</span>
+                  <span class="text-lilac-400">•</span>
+                  <span>📏 ${p.heightCm.toString().replace('.', ',')} × ${p.widthCm.toString().replace('.', ',')} cm</span>
+                </div>
+
+                <!-- Seletor de Recheio Artesanal (Mangas de Confeitar Reais) -->
+                ${p.hasFillingChoice ? `
+                  <div class="mt-3.5">
+                    <label class="block text-[11px] font-extrabold uppercase tracking-wider text-lilac-700 mb-1">
+                      Escolha o Recheio Artesanal:
+                    </label>
+                    <select onchange="updateProductFilling(${p.id}, this.value)"
+                      class="w-full px-3 py-2 rounded-xl bg-lilac-50/80 border border-lilac-300 text-xs font-bold text-cocoa-900 focus:outline-none focus:border-lilac-600">
+                      ${FILLING_OPTIONS.map(opt => `
+                        <option value="${opt}" ${opt === currentFilling ? 'selected' : ''}>${opt}</option>
+                      `).join('')}
+                    </select>
+                  </div>
+                ` : `
+                  <div class="mt-3.5 px-3 py-2 rounded-xl bg-cream-50 border border-lilac-100 text-xs text-cocoa-700">
+                    <strong class="text-cocoa-900">Sabor:</strong> ${p.defaultFilling}
+                  </div>
+                `}
+              </div>
+
+              <!-- Rodapé do Card: Botão Câmera AR + Preço & Adicionar -->
+              <div class="space-y-2.5 pt-2 border-t border-lilac-100">
+                <button onclick="openARModal(${p.id}, 'camera')"
+                  class="w-full py-2 px-3 rounded-xl bg-lilac-50 hover:bg-lilac-100 text-lilac-700 border border-lilac-200 font-extrabold text-xs flex items-center justify-center gap-1.5 transition-colors">
+                  <i data-lucide="camera" class="w-3.5 h-3.5"></i>
+                  <span>📷 Ver Tamanho Real (Câmera AR)</span>
+                </button>
+
+                <div class="flex items-center justify-between gap-2 pt-0.5">
+                  <div>
+                    <span class="text-[10px] uppercase font-bold text-cocoa-700/70 block">Unidade</span>
+                    <span class="font-serif text-2xl font-bold text-cocoa-900">${formatBRL(p.price)}</span>
+                  </div>
+                  <button onclick="addToCart(${p.id})"
+                    class="px-4 py-2.5 rounded-xl bg-cocoa-900 hover:bg-lilac-600 text-white font-extrabold text-xs sm:text-sm flex items-center gap-1.5 shadow-sm transition-all active:scale-95">
+                    <i data-lucide="plus" class="w-4 h-4"></i>
+                    <span>Adicionar</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      lucide.createIcons();
+    }
+
+    // =====================================================================
+    // SACOLA INTERATIVA DE PEDIDOS (DRAWER + BARRA MOBILE)
+    // =====================================================================
+    function addToCart(productId) {
+      const product = products.find(p => p.id === productId);
+      if (!product) return;
+
+      const filling = product.hasFillingChoice
+        ? (selectedFillings[product.id] || product.defaultFilling)
+        : product.defaultFilling;
+
+      const cartKey = `${product.id}__${filling}`;
+      const existing = cart.find(item => item.cartKey === cartKey);
+
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({
+          cartKey,
+          id: product.id,
+          name: product.name,
+          filling,
+          price: product.price,
+          qty: 1,
+          svgKey: product.svgKey
+        });
+      }
+
+      updateCartUI(true);
+      showToast(`${product.name} (${filling}) adicionado à sacola!`, '🍫');
+    }
+
+    function changeCartQty(cartKey, delta) {
+      const idx = cart.findIndex(i => i.cartKey === cartKey);
+      if (idx === -1) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) {
+        cart.splice(idx, 1);
+      }
+      updateCartUI(false);
+    }
+
+    function updateCartUI(animateBadge = false) {
+      const totalItems = cart.reduce((acc, item) => acc + item.qty, 0);
+      const subtotal = cart.reduce((acc, item) => acc + item.price * item.qty, 0);
+
+      // Badges de contagem
+      const navBadge = document.getElementById('navCartCount');
+      navBadge.textContent = totalItems;
+      if (animateBadge) {
+        navBadge.classList.remove('badge-pop');
+        void navBadge.offsetWidth;
+        navBadge.classList.add('badge-pop');
+      }
+
+      // Mobile Floating Bar
+      const mobileBar = document.getElementById('mobileCartBar');
+      document.getElementById('mobileCartCount').textContent = totalItems;
+      document.getElementById('mobileCartTotal').textContent = formatBRL(subtotal);
+      if (totalItems > 0) {
+        mobileBar.classList.remove('hidden');
+      } else {
+        mobileBar.classList.add('hidden');
+      }
+
+      // Subtotal Drawer & Botão Avançar
+      document.getElementById('drawerSubtotal').textContent = formatBRL(subtotal);
+      document.getElementById('btnProceedCheckout').disabled = totalItems === 0;
+
+      // Lista de Itens no Drawer
+      const container = document.getElementById('cartItemsContainer');
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-12 px-4">
+            <div class="w-16 h-16 rounded-3xl bg-lilac-100 text-lilac-600 flex items-center justify-center mb-4">
+              <i data-lucide="CakeSlice" class="w-8 h-8"></i>
+            </div>
+            <h4 class="font-serif text-2xl font-bold text-cocoa-900 mb-1">Sua sacola está vazia</h4>
+            <p class="text-xs text-cocoa-700/80 max-w-xs mb-5">
+              Explore nossos cones trufados, brownies craquelados e copos da alegria feitos com amor!
+            </p>
+            <button onclick="toggleCartDrawer(false); document.getElementById('cardapio').scrollIntoView({behavior:'smooth'})"
+              class="px-5 py-2.5 rounded-xl bg-cocoa-900 text-white text-xs font-extrabold">
+              Ver Cardápio Interativo
+            </button>
+          </div>
+        `;
+      } else {
+        container.innerHTML = cart.map(item => `
+          <div class="bg-white rounded-2xl p-3.5 border border-lilac-200 flex items-center gap-3 shadow-xs">
+            <div class="w-14 h-14 rounded-xl bg-cream-50 p-1 shrink-0">
+              ${getProductSVG(item.svgKey)}
+            </div>
+            <div class="flex-1 min-w-0">
+              <h4 class="font-bold text-sm text-cocoa-900 truncate">${item.name}</h4>
+              <p class="text-xs text-lilac-700 font-semibold truncate">Recheio: ${item.filling}</p>
+              <span class="text-xs font-extrabold text-cocoa-900 mt-1 block">${formatBRL(item.price * item.qty)}</span>
+            </div>
+            <div class="flex items-center gap-1.5 bg-cream-100 rounded-xl p-1 border border-lilac-200">
+              <button onclick="changeCartQty('${item.cartKey.replace(/'/g, "\\'")}', -1)" aria-label="Diminuir quantidade"
+                class="w-7 h-7 rounded-lg bg-white hover:bg-lilac-100 text-cocoa-900 font-extrabold text-sm flex items-center justify-center">-</button>
+              <span class="w-6 text-center text-xs font-extrabold text-cocoa-900">${item.qty}</span>
+              <button onclick="changeCartQty('${item.cartKey.replace(/'/g, "\\'")}', 1)" aria-label="Aumentar quantidade"
+                class="w-7 h-7 rounded-lg bg-cocoa-900 hover:bg-lilac-600 text-white font-extrabold text-sm flex items-center justify-center">+</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      lucide.createIcons();
+      updateWhatsAppPreview();
+    }
+
+    function toggleCartDrawer(open) {
+      const drawer = document.getElementById('cartDrawer');
+      const backdrop = document.getElementById('cartDrawerBackdrop');
+      if (open) {
+        backdrop.classList.remove('hidden');
+        requestAnimationFrame(() => {
+          backdrop.classList.remove('opacity-0');
+          drawer.classList.remove('translate-x-full');
+        });
+      } else {
+        backdrop.classList.add('opacity-0');
+        drawer.classList.add('translate-x-full');
+        setTimeout(() => backdrop.classList.add('hidden'), 300);
+      }
+    }
+
+    // =====================================================================
+    // PROVADOR DE TAMANHO REAL PELA CÂMERA (AR CAMERA + COMPARADOR 1:1)
+    // =====================================================================
+    function populateARSelect() {
+      const sel = document.getElementById('arProductSelect');
+      sel.innerHTML = products.map(p => `<option value="${p.id}">${p.name} (${p.heightCm.toString().replace('.', ',')}×${p.widthCm.toString().replace('.', ',')}cm)</option>`).join('');
+    }
+
+    function openARModal(productId, tab = 'camera') {
+      currentARProductId = Number(productId) || 1;
+      document.getElementById('arProductSelect').value = currentARProductId;
+      const modal = document.getElementById('arModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+
+      switchARTab(tab);
+      renderARProductDetails();
+    }
+
+    function closeARModal() {
+      stopARCamera();
+      const modal = document.getElementById('arModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function changeARProduct(newId) {
+      currentARProductId = Number(newId);
+      renderARProductDetails();
+    }
+
+    function switchARTab(tab) {
+      currentARTab = tab;
+      const btnCam = document.getElementById('tabBtnCamera');
+      const btnScale = document.getElementById('tabBtnScale');
+      const tabCam = document.getElementById('arTabCamera');
+      const tabScale = document.getElementById('arTabScale');
+
+      if (tab === 'camera') {
+        btnCam.className = 'px-3.5 py-2 rounded-lg bg-cocoa-900 text-white transition-all flex items-center gap-1.5';
+        btnScale.className = 'px-3.5 py-2 rounded-lg text-cocoa-800 hover:text-lilac-700 transition-all flex items-center gap-1.5';
+        tabCam.classList.remove('hidden');
+        tabScale.classList.add('hidden');
+      } else {
+        stopARCamera();
+        btnScale.className = 'px-3.5 py-2 rounded-lg bg-cocoa-900 text-white transition-all flex items-center gap-1.5';
+        btnCam.className = 'px-3.5 py-2 rounded-lg text-cocoa-800 hover:text-lilac-700 transition-all flex items-center gap-1.5';
+        tabScale.classList.remove('hidden');
+        tabCam.classList.add('hidden');
+        renderTableScaleComparison();
+      }
+    }
+
+    async function startARCamera() {
+      const errEl = document.getElementById('arCameraError');
+      errEl.classList.add('hidden');
+
+      try {
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          throw new Error('Navegador sem suporte direto à câmera.');
+        }
+        mediaStream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: { ideal: 'environment' } },
+          audio: false
+        });
+
+        const video = document.getElementById('arVideo');
+        video.srcObject = mediaStream;
+        video.classList.remove('hidden');
+
+        document.getElementById('arCameraPlaceholder').classList.add('hidden');
+        document.getElementById('arFloatingObject').classList.remove('hidden');
+        document.getElementById('arLiveControls').classList.remove('hidden');
+        updateARScale();
+      } catch (err) {
+        errEl.textContent = 'Não foi possível acessar a câmera neste dispositivo ou permissão negada. Você pode visualizar o doce no modo "Comparador na Mesa" ao lado em proporção 1:1!';
+        errEl.classList.remove('hidden');
+      }
+    }
+
+    function stopARCamera() {
+      if (mediaStream) {
+        mediaStream.getTracks().forEach(track => track.stop());
+        mediaStream = null;
+      }
+      const video = document.getElementById('arVideo');
+      if (video) {
+        video.srcObject = null;
+        video.classList.add('hidden');
+      }
+      document.getElementById('arCameraPlaceholder').classList.remove('hidden');
+      document.getElementById('arFloatingObject').classList.add('hidden');
+      document.getElementById('arLiveControls').classList.add('hidden');
+    }
+
+    function toggleARGrid() {
+      showARGrid = !showARGrid;
+      document.getElementById('arRulerOverlay').style.display = showARGrid ? 'block' : 'none';
+    }
+
+    function toggleARCardGuide() {
+      showARCard = !showARCard;
+      const cardEl = document.getElementById('arCardGuide');
+      if (showARCard) {
+        cardEl.classList.remove('hidden');
+        cardEl.classList.add('flex');
+      } else {
+        cardEl.classList.add('hidden');
+        cardEl.classList.remove('flex');
+      }
+      updateARScale();
+    }
+
+    // Calcula pixels proporcionais em centímetros conforme a distância calibrada da mesa
+    function updateARScale() {
+      const product = products.find(p => p.id === currentARProductId);
+      if (!product) return;
+
+      const distCm = Number(document.getElementById('arDistanceSlider').value) || 35;
+      document.getElementById('arDistanceVal').textContent = `${distCm} cm`;
+
+      // A 35cm da mesa, ~19px por cm; mais perto aumenta, mais longe reduz
+      const pxPerCm = (35 / distCm) * 18.5;
+
+      const stage = document.getElementById('arSvgStage');
+      const wPx = Math.round(product.widthCm * pxPerCm);
+      const hPx = Math.round(product.heightCm * pxPerCm);
+      // Mantém caixa visual nítida respeitando a maior dimensão proporcional
+      const boxPx = Math.max(wPx, hPx, 86);
+      stage.style.width = `${boxPx}px`;
+      stage.style.height = `${boxPx}px`;
+
+      // Atualiza também o contorno do Cartão Bancário padrão (8,56cm × 5,4cm) na mesma escala!
+      const cardGuide = document.getElementById('arCardGuide');
+      cardGuide.style.width = `${Math.round(8.56 * pxPerCm)}px`;
+      cardGuide.style.height = `${Math.round(5.4 * pxPerCm)}px`;
+    }
+
+    function renderARProductDetails() {
+      const product = products.find(p => p.id === currentARProductId);
+      if (!product) return;
+
+      document.getElementById('arDimensionBadge').textContent = `${product.dimensionsText} • ${product.weightLabel}`;
+      document.getElementById('arHeightLabel').textContent = `${product.heightCm.toString().replace('.', ',')} cm`;
+      document.getElementById('arWidthLabel').textContent = `${product.widthCm.toString().replace('.', ',')} cm`;
+      document.getElementById('arSvgStage').innerHTML = getProductSVG(product.svgKey);
+
+      document.getElementById('arFooterInfo').innerHTML = `
+        <strong class="text-cocoa-900">${product.name}</strong> • ${formatBRL(product.price)}
+        <span class="block text-xs text-cocoa-700/80">${product.portionText} (${product.weightLabel})</span>
+      `;
+
+      const addBtn = document.getElementById('arAddToCartBtn');
+      addBtn.onclick = () => {
+        addToCart(product.id);
+        closeARModal();
+      };
+
+      updateARScale();
+      renderTableScaleComparison();
+    }
+
+    // Arrastar o doce na tela da Câmera AR (Mouse + Touch)
+    (function initARDrag() {
+      let dragging = false;
+      let startX = 0, startY = 0, origLeft = 0, origTop = 0;
+
+      window.addEventListener('DOMContentLoaded', () => {
+        const obj = document.getElementById('arFloatingObject');
+        const viewport = document.getElementById('arViewport');
+
+        const onDown = (clientX, clientY) => {
+          dragging = true;
+          const rect = viewport.getBoundingClientRect();
+          const objRect = obj.getBoundingClientRect();
+          origLeft = objRect.left - rect.left + objRect.width / 2;
+          origTop = objRect.top - rect.top + objRect.height / 2;
+          startX = clientX;
+          startY = clientY;
+        };
+
+        const onMove = (clientX, clientY) => {
+          if (!dragging) return;
+          const rect = viewport.getBoundingClientRect();
+          let nx = origLeft + (clientX - startX);
+          let ny = origTop + (clientY - startY);
+          nx = Math.max(45, Math.min(rect.width - 45, nx));
+          ny = Math.max(45, Math.min(rect.height - 45, ny));
+          obj.style.left = `${nx}px`;
+          obj.style.top = `${ny}px`;
+        };
+
+        obj.addEventListener('mousedown', e => { e.preventDefault(); onDown(e.clientX, e.clientY); });
+        window.addEventListener('mousemove', e => onMove(e.clientX, e.clientY));
+        window.addEventListener('mouseup', () => { dragging = false; });
+
+        obj.addEventListener('touchstart', e => {
+          if (e.touches.length === 1) {
+            onDown(e.touches[0].clientX, e.touches[0].clientY);
+          }
+        }, { passive: true });
+        window.addEventListener('touchmove', e => {
+          if (dragging && e.touches.length === 1) {
+            onMove(e.touches[0].clientX, e.touches[0].clientY);
+          }
+        }, { passive: true });
+        window.addEventListener('touchend', () => { dragging = false; });
+      });
+    })();
+
+    // Comparador Matemático 1:1 na Mesa (1 cm = 16 px exatos para ambos os objetos)
+    function setReferenceObject(refKey) {
+      currentRefObject = refKey;
+      document.querySelectorAll('.ref-btn').forEach(btn => {
+        if (btn.dataset.ref === refKey) {
+          btn.className = 'ref-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-cocoa-900 text-white';
+        } else {
+          btn.className = 'ref-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-cream-100 text-cocoa-800 hover:bg-lilac-100';
+        }
+      });
+      renderTableScaleComparison();
+    }
+
+    function renderTableScaleComparison() {
+      const product = products.find(p => p.id === currentARProductId);
+      if (!product) return;
+
+      const PX_PER_CM = 16; // Escala matemática fixa na régua da mesa (5cm = 80px)
+      const refVisual = document.getElementById('scaleRefVisual');
+      const refCaption = document.getElementById('scaleRefCaption');
+
+      const refs = {
+        card: {
+          label: 'Cartão Vertical (8,5 × 5,4 cm)',
+          w: 5.4 * PX_PER_CM,
+          h: 8.56 * PX_PER_CM,
+          html: `<div class="w-full h-full rounded-xl bg-gradient-to-br from-slate-700 to-slate-900 border-2 border-slate-500 p-2 flex flex-col justify-between text-white shadow-md">
+                  <div class="w-5 h-3.5 rounded bg-amber-300/90"></div>
+                  <span class="text-[9px] font-mono opacity-80">8,56 cm</span>
+                </div>`
+        },
+        cup: {
+          label: 'Xícara de Café (6 cm alt.)',
+          w: 6.2 * PX_PER_CM,
+          h: 6.0 * PX_PER_CM,
+          html: `<div class="w-full h-full rounded-b-3xl rounded-t-lg bg-white border-2 border-cocoa-900 flex items-center justify-center shadow-md relative">
+                  <span class="text-xs font-bold text-cocoa-800">☕ 6cm</span>
+                </div>`
+        },
+        can: {
+          label: 'Lata 350ml (12,2 cm alt.)',
+          w: 6.6 * PX_PER_CM,
+          h: 12.2 * PX_PER_CM,
+          html: `<div class="w-full h-full rounded-2xl bg-gradient-to-b from-rose-500 to-rose-700 border-2 border-cocoa-900 flex flex-col items-center justify-center text-white shadow-md">
+                  <span class="text-xs font-extrabold">350ml</span>
+                  <span class="text-[10px]">12,2 cm</span>
+                </div>`
+        },
+        hand: {
+          label: 'Palma da Mão Média (17 cm)',
+          w: 8.5 * PX_PER_CM,
+          h: 17.0 * PX_PER_CM,
+          html: `<div class="w-full h-full rounded-3xl bg-amber-200/80 border-2 border-dashed border-cocoa-800 flex flex-col items-center justify-center text-cocoa-900">
+                  <span class="text-2xl">✋</span>
+                  <span class="text-[10px] font-extrabold">17 cm</span>
+                </div>`
+        }
+      };
+
+      const r = refs[currentRefObject] || refs.card;
+      refVisual.style.width = `${Math.round(r.w)}px`;
+      refVisual.style.height = `${Math.round(r.h)}px`;
+      refVisual.innerHTML = r.html;
+      refCaption.textContent = r.label;
+
+      // Renderiza o doce respeitando altura × largura exata na régua
+      const prodVisual = document.getElementById('scaleProductVisual');
+      const prodW = Math.max(Math.round(product.widthCm * PX_PER_CM), 58);
+      const prodH = Math.max(Math.round(product.heightCm * PX_PER_CM), 44);
+
+      prodVisual.style.width = `${prodW}px`;
+      prodVisual.style.height = `${prodH}px`;
+      prodVisual.innerHTML = `
+        <div class="w-full h-full rounded-2xl bg-lilac-200/50 border-2 border-lilac-600 flex items-center justify-center p-1 shadow-md relative">
+          ${getProductSVG(product.svgKey)}
+        </div>
+      `;
+      document.getElementById('scaleProductCaption').textContent = `${product.name} (${product.heightCm.toString().replace('.', ',')}cm alt. × ${product.widthCm.toString().replace('.', ',')}cm larg.)`;
+    }
+
+    // =====================================================================
+    // FINALIZADOR DE PEDIDOS WHATSAPP (11 947264511)
+    // =====================================================================
+    function openCheckoutModal() {
+      if (cart.length === 0) {
+        showToast('Adicione pelo menos 1 doce na sacola antes de finalizar!', '🍰');
+        document.getElementById('cardapio').scrollIntoView({ behavior: 'smooth' });
+        return;
+      }
+      toggleCartDrawer(false);
+      const modal = document.getElementById('checkoutModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      updateWhatsAppPreview();
+    }
+
+    function closeCheckoutModal() {
+      const modal = document.getElementById('checkoutModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // Máscara automática de telefone brasileiro (11) 99999-9999
+    function maskPhoneInput(input) {
+      let v = input.value.replace(/\D/g, '').slice(0, 11);
+      if (v.length > 6) {
+        input.value = `(${v.slice(0, 2)}) ${v.slice(2, 7)}-${v.slice(7)}`;
+      } else if (v.length > 2) {
+        input.value = `(${v.slice(0, 2)}) ${v.slice(2)}`;
+      } else if (v.length > 0) {
+        input.value = `(${v}`;
+      }
+    }
+
+    function buildWhatsAppMessage() {
+      const name = (document.getElementById('custName')?.value || '').trim() || '[Seu Nome]';
+      const phone = (document.getElementById('custPhone')?.value || '').trim() || '[Seu WhatsApp]';
+      const day = document.getElementById('pickupDay')?.value || 'Segunda-feira';
+      const shift = document.getElementById('pickupShift')?.value || 'Tarde';
+      const paymentEl = document.querySelector('input[name="paymentMethod"]:checked');
+      const payment = paymentEl ? paymentEl.value : 'PIX';
+      const notes = (document.getElementById('custNotes')?.value || '').trim();
+
+      const subtotal = cart.reduce((acc, item) => acc + item.price * item.qty, 0);
+
+      let lines = [
+        `💜 *NOVO PEDIDO — NENECO'S DOCES* 🍫`,
+        `────────────────────`,
+        `👤 *Cliente:* ${name}`,
+        `📱 *WhatsApp:* ${phone}`,
+        ``,
+        `🛍️ *ITENS DO PEDIDO:*`
+      ];
+
+      cart.forEach((item, index) => {
+        lines.push(`${index + 1}. *${item.qty}x ${item.name}*`);
+        lines.push(`   ↳ Sabor/Recheio: _${item.filling}_`);
+        lines.push(`   ↳ Subtotal item: ${formatBRL(item.price * item.qty)}`);
+      });
+
+      lines.push(`────────────────────`);
+      lines.push(`💰 *TOTAL DO PEDIDO: ${formatBRL(subtotal)}*`);
+      lines.push(``);
+      lines.push(`📅 *Retirada Preferida:* ${day} (${shift})`);
+      lines.push(`💳 *Forma de Pagamento:* ${payment}`);
+      lines.push(`📍 *Modalidade:* Retirada combinada em São Paulo - SP (ciente que não há entrega por motoboy)`);
+
+      if (notes) {
+        lines.push(`📝 *Observações:* ${notes}`);
+      }
+
+      lines.push(``);
+      lines.push(`Aguardo a confirmação do ponto e horário de retirada! 🤍`);
+
+      return lines.join('\n');
+    }
+
+    function updateWhatsAppPreview() {
+      const previewEl = document.getElementById('whatsappLivePreview');
+      if (!previewEl) return;
+      if (cart.length === 0) {
+        previewEl.textContent = 'Adicione doces à sua sacola para visualizar o resumo completo aqui.';
+        return;
+      }
+      previewEl.textContent = buildWhatsAppMessage();
+    }
+
+    function submitOrderToWhatsApp(event) {
+      event.preventDefault();
+      const name = document.getElementById('custName').value.trim();
+      const phoneDigits = document.getElementById('custPhone').value.replace(/\D/g, '');
+      const valBox = document.getElementById('checkoutValidationMsg');
+
+      if (name.length < 2) {
+        valBox.textContent = 'Por favor, informe seu nome completo para identificarmos sua encomenda.';
+        valBox.classList.remove('hidden');
+        return;
+      }
+      if (phoneDigits.length < 10) {
+        valBox.textContent = 'Por favor, informe um WhatsApp válido com DDD (ex: 11 99999-9999).';
+        valBox.classList.remove('hidden');
+        return;
+      }
+
+      valBox.classList.add('hidden');
+      const msg = buildWhatsAppMessage();
+      const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+      showToast('Abrindo conversa com a Neneco\'s Doces no WhatsApp!', '✅');
+    }
+
+    function copyOrderSummary() {
+      const msg = buildWhatsAppMessage();
+      const tempArea = document.createElement('textarea');
+      tempArea.value = msg;
+      tempArea.style.position = 'fixed';
+      tempArea.style.opacity = '0';
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      try {
+        document.execCommand('copy');
+        showToast('Resumo do pedido copiado para a área de transferência!', '📋');
+      } catch (e) {
+        showToast('Não foi possível copiar automaticamente.', '⚠️');
+      }
+      document.body.removeChild(tempArea);
+    }
+
+    // Inicialização Geral
+    window.addEventListener('DOMContentLoaded', () => {
+      initSmartSchedule();
+      populateARSelect();
+      renderMenu();
+      updateCartUI(false);
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
